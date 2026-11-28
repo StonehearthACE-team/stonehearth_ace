@@ -675,9 +675,9 @@ end
 function AceGameCreationService:get_game_world_options_commands(session, response)
    response:resolve({
       game_mode = self._sv.game_mode,
-      game_mode_name = self._game_mode_json.display_name,
+      game_mode_name = self._game_mode_json and self._game_mode_json.display_name,
       biome = stonehearth.world_generation:get_biome_alias(),
-      biome_name = stonehearth.world_generation:get_biome().display_name
+      biome_name = stonehearth.world_generation:get_biome() and stonehearth.world_generation:get_biome().display_name
    })
 end
 

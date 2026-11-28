@@ -606,14 +606,15 @@ App.StonehearthGameMasterView = App.View.extend({
                   }
 
                   var nodeRect = nodeElement.querySelector('circle').getBoundingClientRect();
+                  var debugViewRect = App.debugView.$()[0].getBoundingClientRect();
 
                   self._nodeInspector = App.debugView.addView(
                      App.StonehearthObjectBrowserView,
                      {
                         uri: node.data.__self,
                         relativeTo: {
-                           top: nodeRect.bottom - 750,
-                           left: nodeRect.right - 750
+                           top: nodeRect.bottom - debugViewRect.height,
+                           left: nodeRect.right - 700
                         }
                      }
                   );
