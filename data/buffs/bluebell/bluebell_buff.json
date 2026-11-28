@@ -5,6 +5,12 @@
    "description": "i18n(stonehearth_ace:data.buffs.bluebell_buff.description)",
    "icon": "file(bluebell_buff.png)",
    "reembarkable": true,
+   "script": "stonehearth_ace:buff_scripts:bluebell",
+   "script_info": {
+      "default_model_variant": "bluebell",
+      "half_renewed_model_variant": "bluebell_half_renewed",
+      "depleted_model_variant": "bluebell_depleted"
+   },
    "modifiers": {
       "max_health": {
          "add": 160

@@ -7,6 +7,7 @@ function BluebellOutcomesScript:start(ctx, data)
       local boss_sheep = ctx.goblin_raiding_camp_1.citizens.sheep
 
       if boss_sheep:is_valid() then
+         radiant.entities.add_buff(boss_sheep, 'stonehearth_ace:buffs:bluebell')
          if data.outcome == 'adopt' then       
             local pet_component = boss_sheep:add_component('stonehearth:pet')
             pet_component:convert_to_pet(ctx.player_id)
@@ -26,7 +27,6 @@ function BluebellOutcomesScript:start(ctx, data)
             end
 
             pet_component:set_owner(min_citizen)
-            radiant.entities.add_buff(boss_sheep, 'stonehearth_ace:buffs:bluebell')
          elseif data.outcome == 'leave_be' then
             radiant.entities.set_player_id(boss_sheep, 'animals')
          elseif data.outcome == 'let_go' then

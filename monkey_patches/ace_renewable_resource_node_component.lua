@@ -292,6 +292,16 @@ function AceRenewableResourceNodeComponent:_deplete()
    self.__saved_variables:mark_changed()
 end
 
+function AceRenewableResourceNodeComponent:set_custom_model_variant(type, name)
+   if type == 'depleted' then
+      self._depleted_custom_model_variant = name
+   elseif type == 'half_renewed' then
+      self._half_renewed_custom_model_variant = name
+   elseif type == 'default' then
+      self._default_custom_model_variant = name
+   end
+end
+
 function AceRenewableResourceNodeComponent:_set_model_depleted()
    if self._json.ignore_model_changes then
       return
@@ -304,7 +314,7 @@ function AceRenewableResourceNodeComponent:_set_model_depleted()
       self._entity:add_component('stonehearth_ace:models'):remove_model(RENEWED_MODEL_NAME)	
    else
       local render_info = self._entity:add_component('render_info')
-      render_info:set_model_variant('depleted')
+      render_info:set_model_variant(self._depleted_custom_model_variant or 'depleted')
    end
 end
 
@@ -317,7 +327,7 @@ function AceRenewableResourceNodeComponent:_set_model_half_renewed()
       self._entity:add_component('stonehearth_ace:models'):add_model(HALF_RENEWED_MODEL_NAME, self._json.half_renewed_model)
    else
       local render_info = self._entity:add_component('render_info')
-      render_info:set_model_variant('half_renewed')
+      render_info:set_model_variant(self._half_renewed_custom_model_variant or 'half_renewed')
    end
    self:_destroy_half_renew_timer()
 end
@@ -336,7 +346,7 @@ function AceRenewableResourceNodeComponent:_reset_model()
    else
       local render_info = self._entity:add_component('render_info')
       local seasonal_model_switcher = self._entity:get_component('stonehearth:seasonal_model_switcher')
-      render_info:set_model_variant(seasonal_model_switcher and seasonal_model_switcher:get_last_applied_variant() or '')
+      render_info:set_model_variant(self._default_custom_model_variant or seasonal_model_switcher and seasonal_model_switcher:get_last_applied_variant() or '')
    end
 
    if self._renew_effect then
