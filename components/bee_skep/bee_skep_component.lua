@@ -7,7 +7,7 @@ local constants = require 'stonehearth.constants'
 local bee_skep_constants = constants.bee_skeps
 
 local SKEP_BUFF = 'stonehearth_ace:buffs:bee_skep'
-local POLLINATION_BUFFS = {'stonehearth_ace:buffs:pollinated:pollination:up', 'stonehearth_ace:buffs:pollinated:pollination:neutral', 'stonehearth_ace:buffs:pollinated:pollination:down'}
+local POLLINATION_BUFFS = {'stonehearth_ace:buffs:pollinated:pollination:up', 'stonehearth_ace:buffs:pollinated:pollination:neutral', 'stonehearth_ace:buffs:pollinated:pollination:down', 'stonehearth_ace:buffs:pollinated:pollination:sheltered'}
 local POLLINATED_BUFF = 'stonehearth_ace:buffs:pollinated'
 local POLLINATED_CROP_BUFF = 'stonehearth_ace:buffs:pollinated:crop'
 local POLLINATED_PLANTER_BUFF = 'stonehearth_ace:buffs:tended_planter:pollinated'
@@ -99,6 +99,7 @@ function BeeSkepComponent:_update()
    if stonehearth.terrain:is_sheltered(location + (Point3.unit_y * 3)) then
       log:info('bee skep %s is sheltered and loses score!', self._entity)
       self._sv._score = math.max(0, (self._sv._score - self._score_loss))
+      self:_update_status_buff(nil, true)
       self:_score_check()
       return
    end
@@ -247,10 +248,10 @@ function BeeSkepComponent:_seasonality_check()
    end
 end
 
-function BeeSkepComponent:_update_status_buff(amount)
+function BeeSkepComponent:_update_status_buff(amount, sheltered)
    local active_buff
 
-   if not self._sv._paused then
+   if not sheltered and not self._sv._paused then
       if amount and amount > 4 * self._max_pollinations then
          active_buff = POLLINATION_BUFFS[1]
       elseif amount and amount > 0 then
@@ -258,6 +259,8 @@ function BeeSkepComponent:_update_status_buff(amount)
       else
          active_buff = POLLINATION_BUFFS[3]
       end
+   elseif sheltered and not self._sv._paused then
+      active_buff = POLLINATION_BUFFS[4]
    end
 
    for _, buff in ipairs(POLLINATION_BUFFS) do

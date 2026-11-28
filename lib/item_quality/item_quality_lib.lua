@@ -77,6 +77,9 @@ function item_quality_lib.apply_quality(item, quality, options)
       if options.min_quality then
          quality = math.max(quality, options.min_quality)
       end
+      if options.max_quality then
+         quality = math.min(quality, options.max_quality)
+      end
       if quality > 1 or options.allow_lower then
          -- allow replacing existing, lower item qualities (assume the item has properly been removed from inventories if necessary)
          local iq_comp = item:get_component('stonehearth:item_quality')
