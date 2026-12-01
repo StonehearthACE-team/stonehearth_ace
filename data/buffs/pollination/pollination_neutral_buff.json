@@ -3,5 +3,10 @@
    "axis": "buff",
    "display_name": "i18n(stonehearth_ace:data.buffs.bee_skep_buff.pollination_display_name)",
    "description": "i18n(stonehearth_ace:data.buffs.bee_skep_buff.pollination_neutral_description)",
-   "icon": "file(pollination_neutral_buff.png)"
+   "icon": "file(pollination_neutral_buff.png)",
+   "modifiers": {
+      "renewable_resource_rate_multiplier": {
+         "min": 1
+      }
+   }
 }

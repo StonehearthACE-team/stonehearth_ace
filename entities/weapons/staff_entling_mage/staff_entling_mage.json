@@ -90,19 +90,6 @@
       ],
       "stonehearth_ace:combat:summon_attacks": [
          {
-            "name": "summon_tree_roots",
-            "effect": "emote_reservation",
-            "script": "stonehearth_ace:summon_scripts:roots",
-            "script_info": {
-               "root_buff": "stonehearth_ace:buffs:tree_roots:trapped",
-               "num_targets": 1,
-               "max_health_based_duration": true
-            },
-            "active_frame": 40,
-            "cooldown": 25000,
-            "priority": 2.5
-         },
-         {
             "name": "summon_tornado",
             "effect": "combat_1h_forehand_spin",
             "summon_effect": "stonehearth:effects:poof_effect:small",
