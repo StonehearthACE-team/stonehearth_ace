@@ -11,7 +11,7 @@
                "military_strength_check": {
                   "value": {
                      "min": 20,
-                     "max": 85
+                     "max": 90
                   }
                }
             }
@@ -22,8 +22,8 @@
             "test_1": {
                "military_strength_check": {
                   "value": {
-                     "min": 55,
-                     "max": 120
+                     "min": 60,
+                     "max": 130
                   }
                }
             }
@@ -35,7 +35,7 @@
                "military_strength_check": {
                   "value": {
                      "min": 90,
-                     "max": 165
+                     "max": 170
                   }
                }
             }
@@ -46,8 +46,8 @@
             "test_1": {
                "military_strength_check": {
                   "value": {
-                     "min": 125,
-                     "max": 220
+                     "min": 130,
+                     "max": 250
                   }
                }
             }
@@ -58,8 +58,8 @@
             "test_1": {
                "military_strength_check": {
                   "value": {
-                     "min": 160,
-                     "max": 270
+                     "min": 180,
+                     "max": 380
                   }
                }
             }
@@ -70,8 +70,8 @@
             "test_1": {
                "military_strength_check": {
                   "value": {
-                     "min": 210,
-                     "max": 330
+                     "min": 320,
+                     "max": 850
                   }
                }
             }
@@ -82,8 +82,8 @@
             "test_1": {
                "military_strength_check": {
                   "value": {
-                     "min": 250,
-                     "max": 480
+                     "min": 380,
+                     "max": 1000
                   }
                }
             }
@@ -93,9 +93,11 @@
          "can_start": {
             "test_1": {
                "military_strength_check": {
+                  "mixintypes": {
+                     "value": "override"
+                  },
                   "value": {
-                     "min": 300,
-                     "max": 500
+                     "min": 440
                   }
                }
             }
@@ -105,7 +107,12 @@
          "can_start": {
             "test_1": {
                "military_strength_check": {
-                  "value": 420
+                  "mixintypes": {
+                     "value": "override"
+                  },
+                  "value": {
+                     "min": 500
+                  }
                }
             }
          }

@@ -1,5 +1,5 @@
 {
-   "type": "game_mode",
+   "mixins": "stonehearth:game_mode:normal",
    "alias": "stonehearth_ace:game_mode:gentle",
    "ordinal": 2,
    "display_name": "i18n(stonehearth_ace:ui.shell.select_game_story.game_modes.gentle.display_name)",
@@ -8,141 +8,13 @@
    "image": "file(gentle.png)",
    "baseline_happiness": 50,
    "max_percent_health_redux": 50,
-   "combat_safety_thought": true,
-   "loot_spawns_chance_multiplier": 0.6,
+   "loot_spawns_chance_multiplier": 0.75,
    "encounter_tuning_overrides": {
       "default": {
-         "generator_delay_modifier": 2.5
-      },
-      "very_easy_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 21,
-                     "max": 100
-                  }
-               }
-            }
-         }
-      },
-      "easy_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 60,
-                     "max": 140
-                  }
-               }
-            }
-         }
-      },
-      "medium_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 100,
-                     "max": 180
-                  }
-               }
-            }
-         }
-      },
-      "hard_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 140,
-                     "max": 240
-                  }
-               }
-            }
-         }
-      },
-      "insane_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 180,
-                     "max": 280
-                  }
-               }
-            }
-         }
-      },
-      "epic_1_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 220,
-                     "max": 340
-                  }
-               }
-            }
-         }
-      },
-      "epic_2_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 280,
-                     "max": 420
-                  }
-               }
-            }
-         }
-      },
-      "epic_3_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_not_between",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": {
-                     "min": 320,
-                     "max": 500
-                  }
-               }
-            }
-         }
-      },
-      "epic_4_raids": {
-         "can_start": {
-            "test_1": {
-               "military_strength_check": {
-                  "type": "deny_if_less_than",
-                  "item": "score",
-                  "score_type": "military_strength",
-                  "value": 500
-               }
+         "generator_delay_modifier": 2,
+         "wait_encounter_adjustment": {
+            "wait_to_start_raiding_parties": {
+               "delay": "2d+36h"
             }
          }
       }
