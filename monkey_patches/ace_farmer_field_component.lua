@@ -51,7 +51,11 @@ end
 AceFarmerFieldComponent._ace_old_activate = FarmerFieldComponent.activate
 function AceFarmerFieldComponent:activate()
    self._json = radiant.entities.get_json(self)
+
    self:_ace_old_activate()
+
+   -- ACE: Moving this here to prevent an error on the super rare instance of someone saving at the exact moment a crop was harvested? (apparently that happened?)
+   self._post_harvest_crop_listeners = {}
 end
 
 function AceFarmerFieldComponent:post_activate()
@@ -81,7 +85,6 @@ function AceFarmerFieldComponent:post_activate()
    self:_ensure_crop_counts()
    self:_ensure_fertilize_layer()
 
-   self._post_harvest_crop_listeners = {}
    if self._is_restore then
       self:_load_field_type()
       self:_cache_biome_elevation_levels()

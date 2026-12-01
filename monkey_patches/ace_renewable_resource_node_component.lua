@@ -72,13 +72,6 @@ function AceRenewableResourceNodeComponent:post_activate()
       self._loot_table_filter_args = self._json.loot_table_filter_args
    end
 
-   if not self._entity:get_component('stonehearth:attributes') then
-      local attributes = self._entity:add_component('stonehearth:attributes')
-      if attributes then
-         attributes:set_attribute('renewable_resource_rate_multiplier', 1)
-      end
-   end
-
    --log:debug('%s RRN:post_activate() current model: %s', self._entity, self._entity:get_component('render_info'):get_model_variant())
 end
 

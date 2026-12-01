@@ -30,6 +30,19 @@
       ],
       "stonehearth_ace:combat:summon_attacks": [
          {
+            "name": "summon_tree_roots",
+            "effect": "combat_cast_quick",
+            "script": "stonehearth_ace:summon_scripts:roots",
+            "script_info": {
+               "root_buff": "stonehearth_ace:buffs:tree_roots:trapped",
+               "num_targets": 2,
+               "max_health_based_duration": true
+            },
+            "active_frame": 40,
+            "cooldown": 25000,
+            "priority": 1.5
+         },
+         {
             "name": "summon_entling_sentries",
             "effect": "combat_cast",
             "summon_effect": "stonehearth_ace:effects:poof_effect:nature",
@@ -45,7 +58,7 @@
                "stonehearth_ace:monsters:forest:entling_sentry": true
             },
             "link_to_summoner": true,
-            "active_frame": 60,
+            "active_frame": 56,
             "cooldown": 60000,
             "priority": 2
          }
