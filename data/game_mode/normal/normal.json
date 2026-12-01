@@ -93,12 +93,8 @@
          "can_start": {
             "test_1": {
                "military_strength_check": {
-                  "mixintypes": {
-                     "value": "override"
-                  },
-                  "value": {
-                     "min": 440
-                  }
+                  "type": "deny_if_less_than",
+                  "value": 440
                }
             }
          }
@@ -107,12 +103,7 @@
          "can_start": {
             "test_1": {
                "military_strength_check": {
-                  "mixintypes": {
-                     "value": "override"
-                  },
-                  "value": {
-                     "min": 500
-                  }
+                  "value": 500
                }
             }
          }
