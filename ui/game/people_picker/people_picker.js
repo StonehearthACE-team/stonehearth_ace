@@ -23,6 +23,7 @@ App.StonehearthPeoplePickerView = App.View.extend({
    militaryTooltip: null,
    noOwnerCallback: null,
    noOwnerTooltip: null,
+   isSubjectValid: function(entity){ return entity.get('stonehearth:ownable_object') != null;},
 
    init: function() {
       this._super();
@@ -127,7 +128,7 @@ App.StonehearthPeoplePickerView = App.View.extend({
 
       self.selectedEntityTrace = new StonehearthDataTrace(entity, self.components)
          .progress(function(result) {
-            if (result.get('stonehearth:ownable_object')) {
+            if (self.isSubjectValid && self.isSubjectValid(result)) {
                self.set('uri', result.__self); // set uri for newly selected entity
 
                var pop = App.population.getPopulationData();

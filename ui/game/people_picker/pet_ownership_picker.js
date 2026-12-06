@@ -63,6 +63,7 @@ $(document).ready(function(){
             hasCitizenOwner: _hasCitizenOwner,
             noOwnerCallback: _ownerAssignmentCallback,
             noOwnerTooltip: _noReservation,
+            isSubjectValid: function(entity){ return entity.get('stonehearth:pet') != null;},
          });
       } else {
          _peoplePicker.destroy();

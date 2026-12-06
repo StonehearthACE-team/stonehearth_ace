@@ -387,9 +387,14 @@ App.StonehearthFarmView = App.StonehearthBaseZonesModeView.extend({
       // when a crop is selected, update the details info panel
       var field_sv = self.get('model.stonehearth:farmer_field');
       var details = field_sv.current_crop_details || {};
+      var size = field_sv.size || {};
+      var field = field_sv.__self || self.get('uri');
 
-      if (self._oldURI != details.uri) {
+      if (self._oldURI != details.uri || self._oldField !== field || self._oldFieldWidth !== size.x || self._oldFieldDepth !== size.y) {
          self._oldURI = details.uri;
+         self._oldField = field;
+         self._oldFieldWidth = size.x;
+         self._oldFieldDepth = size.y;
 
          App.tooltipHelper.removeDynamicTooltip(self.$('.cropProperty'));
          self._tooltipData = {};
@@ -754,7 +759,7 @@ App.StonehearthFarmView = App.StonehearthBaseZonesModeView.extend({
          if (current_light_level < cropProperties.lightAffinity.min_light_level) {
             status = self._STATUSES.AVERAGE;
          }
-         else if(cropProperties.lightAffinity.max_light_level && current_light_level > cropProperties.lightAffinity.max_light_level) {
+         else if(cropProperties.lightAffinity.max_light_level && current_light_level >= cropProperties.lightAffinity.max_light_level) {
             status = self._STATUSES.AVERAGE;
          }
          else {

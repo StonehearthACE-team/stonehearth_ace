@@ -516,9 +516,12 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
          else if (e.keyCode == 13 && text.length > 0) {
             var existingPreset = self._customPresets[text];
             if (self.get('inSaveMode')) {
+               // we don't actually have an override confirmation implemented
+               // so until we do refuse to override and require them to delete
+               if (existingPreset) { return; }
                self._showSaveOverrideConfirmation(text);
             }
-            else if (self.get('inLoadMode') && existingPreset) {
+            else if (self.get('inLoadMode') && existingPreset && existingPreset.has_valid) {
                self._loadPreset(existingPreset);
             }
          }

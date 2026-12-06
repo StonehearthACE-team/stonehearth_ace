@@ -1,3 +1,4 @@
+local RaycastLib = require 'stonehearth.ai.lib.raycast_lib'
 local AceSpawnJackoScript = class()
 
 function AceSpawnJackoScript:restore()
