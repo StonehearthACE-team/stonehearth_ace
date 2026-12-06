@@ -604,8 +604,7 @@ function AceStorageComponent:add_item(item, force_add, owner_player_id)
    -- to it (e.g. taken it off the carry bone).
    local root, iconic = entity_forms_lib.get_forms(item)
    if iconic and item == iconic then
-      local in_world_item = entity_forms_lib.get_in_world_form(item)
-      if in_world_item == root then
+      if radiant.entities.exists(root) and radiant.entities.get_world_grid_location(root) ~= nil then
          log:error('cannot add %s to storage, root form %s is currently in world!', iconic, root)
          self:remove_item(item:get_id())
          return false

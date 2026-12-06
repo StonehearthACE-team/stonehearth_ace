@@ -96,7 +96,8 @@ function AcePlayerMarketStall:sell_next_items(max_quantity)
    local is_boosted = self:_is_value_booster_in_range(from_inventory)
 
    for _, entity in ipairs(item_list) do
-      local quality = radiant.entities.get_item_quality(entity)
+      local root = entity_forms_lib.get_root_entity(entity) or entity
+      local quality = radiant.entities.get_item_quality(root)
       local item_cost = self:_calculate_item_cost(entity:get_uri(), quality, is_boosted)
 
       from_inventory:remove_item(entity:get_id())

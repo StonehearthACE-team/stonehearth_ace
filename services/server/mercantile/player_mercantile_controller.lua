@@ -486,15 +486,17 @@ function PlayerMercantile:_get_merchants_to_spawn(num_merchants)
             if tier > 0 then
                -- we have category merchants for a valid tier
                local merchant = tier_category_merchants[tier]:choose_random()
-               tier_category_merchants[tier]:remove(merchant)
-               -- make sure we didn't get this same merchant already from a higher tier
-               if not merchants[merchant] then
-                  log:debug('%s selected category tier %s merchant %s', self._sv.player_id, tier, merchant)
-                  merchants[merchant] = true
-                  num_merchants = num_merchants - 1
-                  used_tier_stalls[tier] = used_tier_stalls[tier] + 1
-                  added = true
+
+               -- also remove it from all lower tiers so we don't try to draw the same merchant again later
+               for rem_tier = tier, 1, -1 do
+                  tier_category_merchants[rem_tier]:remove(merchant)
                end
+
+               log:debug('%s selected category tier %s merchant %s', self._sv.player_id, tier, merchant)
+               merchants[merchant] = true
+               num_merchants = num_merchants - 1
+               used_tier_stalls[tier] = used_tier_stalls[tier] + 1
+               added = true
             else
                -- no more tier merchants, so don't keep trying
                max_tier = 0
