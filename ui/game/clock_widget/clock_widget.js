@@ -35,6 +35,7 @@ App.StonehearthCalendarView = App.View.extend({
             self.seasons_trace = radiant.trace(o.result)
                .progress(function (o2) {
                   self.set('season', o2.current_season);
+                  self.set('season_override', o2.season_override);
                })
          });
 
@@ -308,11 +309,12 @@ App.StonehearthCalendarView = App.View.extend({
       var season = self.get('season');
       var icon = season && season.id && stonehearth_ace.getSeasonIcon(season.id);
       self.set('seasonIcon', icon);
-   }.observes('season'),
+   }.observes('season', 'season_override'),
 
    _updateDateTooltip: function (date) {
       var self = this;
       var season = self.get('season');
+      var is_override = self.get('season_override');
       if (season && season.display_name && (self._currentSeason != season.id || self._currentDayOfYear != self._lastShownDayOfYear)) {
          Ember.run.scheduleOnce('afterRender', self, function () {
             self._currentSeason = season.id;
@@ -324,7 +326,7 @@ App.StonehearthCalendarView = App.View.extend({
                if (remainingDays < 0) {   // ACE: just changed this from <= to < so it doesn't say 84 days to next season on the morning of a season change
                   remainingDays += self._constants.days_per_month * self._constants.months_per_year;
                }
-               var remainingPart = remainingDays == 1 ? i18n.t('stonehearth:ui.game.calendar.season_reamining_day') : remainingDays == 0 ? i18n.t('stonehearth_ace:ui.game.calendar.season_no_reamining_days') : i18n.t('stonehearth:ui.game.calendar.season_reamining_days', { num: remainingDays });
+               var remainingPart = is_override ? i18n.t('stonehearth_ace:ui.game.calendar.season_override') : remainingDays == 1 ? i18n.t('stonehearth:ui.game.calendar.season_reamining_day') : remainingDays == 0 ? i18n.t('stonehearth_ace:ui.game.calendar.season_no_reamining_days') : i18n.t('stonehearth:ui.game.calendar.season_reamining_days', { num: remainingDays });
                var description = i18n.t(season.description) + '<br /><br />' + remainingPart;
                var content = $(App.tooltipHelper.createTooltip(i18n.t(season.display_name), description));
                
@@ -336,5 +338,5 @@ App.StonehearthCalendarView = App.View.extend({
             }
          });
       }
-   }.observes('dateAdjusted', 'season')   // ACE: also changed to observe dateAdjusted instead of date so self._currentDayOfYear is properly defined
+   }.observes('dateAdjusted', 'season', 'season_override')   // ACE: also changed to observe dateAdjusted instead of date so self._currentDayOfYear is properly defined
 });

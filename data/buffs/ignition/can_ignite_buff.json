@@ -1,0 +1,19 @@
+{
+   "type": "buff",
+   "axis": "debuff",
+   "invisible_to_player": true,
+   "script": "stonehearth_ace:buff_scripts:buff_combination",
+   "script_info": {
+      "listen_for_buffs": true,
+      "check_for": [
+         "stonehearth:buffs:archer:fire_arrow",
+         "stonehearth_ace:buffs:fire:on_fire:minor",
+         "stonehearth_ace:buffs:fire:on_fire",
+         "stonehearth_ace:buffs:fire:on_fire:major",
+         "stonehearth_ace:buffs:fire:chromatic"
+      ],
+      "combines_into": [
+         "stonehearth_ace:buffs:ignition:ignited"
+      ]
+   }
+}

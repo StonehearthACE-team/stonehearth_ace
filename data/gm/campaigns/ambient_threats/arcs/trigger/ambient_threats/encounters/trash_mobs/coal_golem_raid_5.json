@@ -1,0 +1,28 @@
+{
+   "type": "encounter",
+   "mixins": "stonehearth:mixins:encounter:golem_raid",
+   "encounter_type": "create_mission",
+   "in_edge": "coal_golem_raid_5",
+   "out_edge": "wait_to_destroy_raiding_party",
+   "create_mission_info": {
+      "mission": {
+         "ctx_entity_registration_path": "coal_golem_raid_5",
+         "members": {
+            "little_brown_coal_golems": {
+               "from_population": {
+                  "min": 2,
+                  "max": 4
+               },
+               "tuning": "stonehearth_ace:monster_tuning:forest:little_brown_coal_golem"
+            },
+            "little_coal_golems": {
+               "from_population": {
+                  "min": 4,
+                  "max": 8
+               },
+               "tuning": "stonehearth_ace:monster_tuning:forest:little_coal_golem"
+            }
+         }
+      }
+   }
+}

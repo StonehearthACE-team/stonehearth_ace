@@ -1572,6 +1572,7 @@ App.StonehearthTeamCrafterView = App.View.extend({
       App.guiHelper.addTooltip(self.$('#searchTitleDiv'), 'stonehearth_ace:ui.game.show_workshop.search_title_description');
       App.guiHelper.addTooltip(self.$('#searchDescriptionDiv'), 'stonehearth_ace:ui.game.show_workshop.search_description_description');
       App.guiHelper.addTooltip(self.$('#searchIngredientsDiv'), 'stonehearth_ace:ui.game.show_workshop.search_ingredients_description');
+      App.guiHelper.addTooltip(self.$('#searchJobsDiv'), 'stonehearth_ace:ui.game.show_workshop.search_jobs_description');
 
       //App.tooltipHelper.createDynamicTooltip(self.$('[title]'));
       App.guiHelper.createDynamicTooltip(self.$('#recipeItems'), '.interactionOverlay', function ($el) {
@@ -1788,8 +1789,9 @@ App.StonehearthTeamCrafterView = App.View.extend({
       var searchTitle = self.get('searchTitle');
       var searchDescription = self.get('searchDescription');
       var searchIngredients = self.get('searchIngredients');
+      var searchJobs = self.get('searchJobs');
       // if not searching for anything, just cancel
-      if (!searchTitle && !searchDescription && !searchIngredients) {
+      if (!searchTitle && !searchDescription && !searchIngredients && !searchJobs) {
          return;
       }
 
@@ -1804,7 +1806,7 @@ App.StonehearthTeamCrafterView = App.View.extend({
             var el = $(item);
             var recipeKey = el.attr('recipe_key');
 
-            if (self._recipeMatchesSearch(recipeKey, search, searchTitle, searchDescription, searchIngredients)) {
+            if (self._recipeMatchesSearch(recipeKey, search, searchTitle, searchDescription, searchIngredients, searchJobs)) {
                el.show();
             } else {
                el.hide();
@@ -1895,9 +1897,9 @@ App.StonehearthTeamCrafterView = App.View.extend({
          self.$('#searchInput').focus();
          self.$('#searchInput').keyup();
       }
-   }.observes('searchTitle', 'searchDescription', 'searchIngredients'),
+   }.observes('searchTitle', 'searchDescription', 'searchIngredients', 'searchJobs'),
 
-   _recipeMatchesSearch: function (recipeKey, search, searchTitle, searchDescription, searchIngredients) {
+   _recipeMatchesSearch: function (recipeKey, search, searchTitle, searchDescription, searchIngredients, searchJobs) {
       var self = this;
       var recipe = self.allRecipes[recipeKey];
 
@@ -1912,6 +1914,16 @@ App.StonehearthTeamCrafterView = App.View.extend({
             recipe = self._getOrCalculateRecipeData(recipeKey);
             for (var i = 0; i < recipe.ingredients.length; i++) {
                if (self._stringContains(recipe.ingredients[i].name, search)) {
+                  return true;
+               }
+            }
+         }
+         if (searchJobs) {
+            var productCatalogData = App.catalog.getCatalogData(recipe.product_uri);
+            if (productCatalogData && productCatalogData.equipment_roles) {
+               var classArray = stonehearth_ace.findRelevantClassesArray(productCatalogData.equipment_roles);
+               var classString = radiant.getClassString(classArray);
+               if (self._stringContains(classString, search)) {
                   return true;
                }
             }
@@ -3240,7 +3252,8 @@ App.StonehearthTeamCrafterView = App.View.extend({
    orderTypeMaintainId: function () { return this.get('uri').replace(/\W/g, '') + '-maintain'; }.property('uri'),
    searchTitleCheckboxId: function () { return this.get('uri').replace(/\W/g, '') + '-search-title'; }.property('uri'),
    searchDescriptionCheckboxId: function () { return this.get('uri').replace(/\W/g, '') + '-search-description'; }.property('uri'),
-   searchIngredientsCheckboxId: function () { return this.get('uri').replace(/\W/g, '') + '-search-ingredients'; }.property('uri')
+   searchIngredientsCheckboxId: function () { return this.get('uri').replace(/\W/g, '') + '-search-ingredients'; }.property('uri'),
+   searchJobsCheckboxId: function () { return this.get('uri').replace(/\W/g, '') + '-search-jobs'; }.property('uri')
 });
 
 $(document).ready(function () {

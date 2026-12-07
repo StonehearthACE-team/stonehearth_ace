@@ -1,0 +1,44 @@
+{
+   "type": "buff",
+   "axis": "debuff",
+   "display_name": "i18n(stonehearth_ace:data.buffs.ignition.ignited_rage_buff.display_name)",
+   "description": "i18n(stonehearth_ace:data.buffs.ignition.ignited_rage_buff.description)",
+   "icon": "file(ignited_buff.png)",
+   "effect": "stonehearth_ace:effects:debuff_added:ignition",
+   "restore_effect": true,
+   "duration": "45m+30m",
+   "script": "stonehearth_ace:buff_scripts:kill_on_expire",
+   "script_info": {
+      "remove_loot": true,
+      "kill_through_health": true
+   },
+   "properties": [
+      "cannot_panic"
+   ],
+   "modifiers": {
+      "courage": {
+         "multiply": 2
+      },
+      "speed": {
+         "min": 45
+      },
+      "muscle": {
+         "multiply": 4
+      },
+      "menace": {
+         "multiply": 3
+      },
+      "multiplicative_damage_modifier": {
+         "add": 1.2
+      },
+      "multiplicative_armor_modifier": {
+         "add": 0.5
+      }
+   },
+   "disallowed_buffs": [
+      "stonehearth:buffs:archer:fire_arrow"
+   ],
+   "disallowed_categories": [
+      "on_fire"
+   ]
+}

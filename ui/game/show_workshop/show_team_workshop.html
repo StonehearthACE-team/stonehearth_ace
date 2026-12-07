@@ -82,6 +82,10 @@
                {{input type="checkbox" id=view.searchIngredientsCheckboxId checked=view.searchIngredients class="searchSettingCheckbox"}}
                <label {{bind-attr for="view.searchIngredientsCheckboxId"}}>{{i18n stonehearth_ace:ui.game.show_workshop.search_ingredients}}</label>
             </div>
+            <div id="searchJobsDiv" class="checkboxContainer">
+               {{input type="checkbox" id=view.searchJobsCheckboxId checked=view.searchJobs class="searchSettingCheckbox"}}
+               <label {{bind-attr for="view.searchJobsCheckboxId"}}>{{i18n stonehearth_ace:ui.game.show_workshop.search_jobs}}</label>
+            </div>
          </div>
       </div>
       <div id="allCrafters" class="categoryHeader">

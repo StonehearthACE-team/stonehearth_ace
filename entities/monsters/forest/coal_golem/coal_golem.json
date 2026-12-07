@@ -1,0 +1,109 @@
+{
+   "type": "entity",
+   "mixins": [
+      "stonehearth:mixins:monster",
+      "stonehearth_ace:mixins:inflicted_wounds:impact:medium"
+   ],
+   "components": {
+      "render_info": {
+         "animation_table": "/stonehearth/data/rigs/entities/monster/forest/stone_golem/stone_golem.json",
+         "color_map": "stonehearth_ace:color_map:ace",
+         "material_maps": [
+            "/stonehearth/data/materials/material_maps/mob_material_map.json"
+         ],
+         "scale": 0.28
+      },
+      "model_variants": {
+         "default": {
+            "models": [
+               "file(coal_golem.qb)"
+            ]
+         }
+      },
+      "stonehearth:attributes": {
+         "max_health": {
+            "type": "basic",
+            "value": 100
+         },
+         "muscle": {
+            "type": "basic",
+            "value": 0
+         },
+         "menace": {
+            "type": "basic",
+            "value": 1
+         },
+         "courage": {
+            "type": "basic",
+            "value": 0
+         },
+         "speed": {
+            "type": "basic",
+            "value": 33
+         },
+         "exp_reward": {
+            "type": "basic",
+            "value": 0
+         }
+      },
+      "stonehearth:loot_drops": {
+         "entries": {
+            "default": {
+               "num_rolls": {
+                  "min": 6,
+                  "max": 12
+               },
+               "items": {
+                  "coal": {
+                     "uri": "stonehearth:resources:coal:lump_of_coal",
+                     "weight": 8
+                  },
+                  "hard_coal": {
+                     "uri": "stonehearth_ace:resources:coal:hunk_of_hard_coal",
+                     "weight": 1
+                  }
+               }
+            },
+            "currency": {
+               "num_rolls": {
+                  "min": 0,
+                  "max": 1
+               },
+               "items": {
+                  "none": {
+                     "uri": "",
+                     "weight": 5
+                  },
+                  "currency": {
+                     "uri": "stonehearth_ace:loot:currency:forest",
+                     "weight": 1
+                  }
+               }
+            }
+         }
+      },
+      "stonehearth:carry_block": {},
+      "stonehearth:buffs": {
+         "buffs": {
+            "stonehearth_ace:buffs:ignition:can_ignite:rage": true
+         }
+      }
+   },
+   "entity_data": {
+      "stonehearth:entity_radius": 1.5,
+      "stonehearth:entity_reach": 2,
+      "stonehearth:combat:melee_defenses": [],
+      "stonehearth:ai_packs": {
+         "packs": [
+            "stonehearth:ai_pack:harvesting",
+            "stonehearth:ai_pack:restocking",
+            "stonehearth:ai_pack:patrolling"
+         ]
+      },
+      "stonehearth:catalog": {
+         "display_name": "i18n(stonehearth_ace:entities.monsters.forest.coal_golem.display_name)",
+         "description": "i18n(stonehearth_ace:entities.monsters.forest.coal_golem.description)",
+         "icon": "file(coal_golem.png)"
+      }
+   }
+}
