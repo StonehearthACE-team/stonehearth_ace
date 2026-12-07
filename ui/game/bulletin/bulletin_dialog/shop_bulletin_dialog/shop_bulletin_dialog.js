@@ -420,7 +420,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
       }
 
       if (foundItem != null) {
-         var sellPalette = self.$('#sellList');
+         var sellPalette = self.$('#sellList .itemPaletteScrollContainer');
          var scrollPos = foundItem.offset().top - 500;
          sellPalette.animate({
             scrollTop: '+=' + scrollPos
