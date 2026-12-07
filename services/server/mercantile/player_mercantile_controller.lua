@@ -489,7 +489,9 @@ function PlayerMercantile:_get_merchants_to_spawn(num_merchants)
 
                -- also remove it from all lower tiers so we don't try to draw the same merchant again later
                for rem_tier = tier, 1, -1 do
-                  tier_category_merchants[rem_tier]:remove(merchant)
+                  if tier_category_merchants[rem_tier] then
+                     tier_category_merchants[rem_tier]:remove(merchant)
+                  end
                end
 
                log:debug('%s selected category tier %s merchant %s', self._sv.player_id, tier, merchant)
