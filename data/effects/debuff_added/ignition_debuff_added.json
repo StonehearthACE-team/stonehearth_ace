@@ -1,0 +1,124 @@
+{
+   "type": "effect",
+   "tracks": {
+      "base_coals": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_coals.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0.1, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         }
+      },
+      "base_embers": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_large_base.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0.5, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         }
+      },
+      "cubemitter": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_large_base_dense.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0.6, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         }
+      },
+      "torso_dense": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_large_torso.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         },
+         "bone": "torso"
+      },
+      "leftHand": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_small_hands.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         },
+         "bone": "leftHand"
+      },
+      "rightHand": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_small_hands.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 0, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         },
+         "bone": "rightHand"
+      },
+      "embers": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_embers.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 1.2, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         }
+      },
+      "smoke": {
+         "type": "cubemitter",
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_smoke.cubemitter.json",
+         "loop": true,
+         "transforms": { "x": 0, "y": 1.5, "z": 0,
+            "rx": 90,
+            "ry": 0,
+            "rz": 0
+         },
+         "bone": "torso"
+      },
+      "sparks": {
+         "type": "cubemitter",
+         "start_time": 0,
+         "end_time": 800,
+         "cubemitter": "/stonehearth_ace/data/horde/particles/fire/ignition/ignition_embers_spark.cubemitter.json",
+         "transforms": { "x": 0, "y": 1.25, "z": 0,
+            "rx": 0,
+            "ry": 0,
+            "rz": 0
+         },
+         "bone": "torso"
+      },
+      "ignite_sound": {
+         "type": "sound_effect",
+         "start_time": 0,
+         "min_distance": 25,
+         "falloff": 3,
+         "volume": 65,
+         "track": "stonehearth:sounds:firearrow_hit"
+      },
+      "crackle_sound": {
+         "type": "sound_effect",
+         "loop": true,
+         "start_time": 300,
+         "min_distance": 40,
+         "falloff": 2,
+         "volume": 35,
+         "track": "stonehearth:sounds:firearrow_burn"
+      },
+      "light": {
+         "type": "light",
+         "light": "/stonehearth/data/horde/animatedlights/fire/fire.animatedlight.json",
+         "transforms": { "x": 0, "y": 3.0, "z": 0 },
+         "shadows": false
+      }
+   }
+}

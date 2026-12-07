@@ -1,0 +1,60 @@
+{
+   "type": "encounter",
+   "encounter_type": "dialog_tree",
+   "rarity": "common",
+   "in_edge": "event_season_override_offer",
+   "can_start": {
+      "test_temperate": {
+         "biome_check": {
+            "type": "deny_if_not",
+            "item": "biome",
+            "value": "stonehearth:biome:temperate"
+         }
+      },
+      "test_desert": {
+         "biome_check": {
+            "type": "deny_if_not",
+            "item": "biome",
+            "value": "stonehearth:biome:desert"
+         }
+      },
+      "test_arctic": {
+         "biome_check": {
+            "type": "deny_if_not",
+            "item": "biome",
+            "value": "stonehearth:biome:arctic"
+         }
+      },
+      "test_highlands": {
+         "biome_check": {
+            "type": "deny_if_not",
+            "item": "biome",
+            "value": "stonehearth_ace:biome:highlands"
+         }
+      }
+   },
+   "dialog_tree_info": {
+      "bulletin_type": "frostfeast",
+      "start_node": "msg1",
+      "nodes": {
+         "msg1": {
+            "bulletin": {
+               "title": "i18n(stonehearth_ace:data.gm.campaigns.frostfeast_ace.event_season_override_offer.dialog_tree_info.dialog_nodes.msg1.bulletin_title)",
+               "dialog_title": "i18n(stonehearth_ace:data.gm.campaigns.frostfeast_ace.event_season_override_offer.dialog_tree_info.dialog_nodes.msg1.dialog_title)",
+               "message": [
+                  "i18n(stonehearth_ace:data.gm.campaigns.frostfeast_ace.event_season_override_offer.dialog_tree_info.dialog_nodes.msg1.bulletin_message.000)"
+               ],
+               "choices": {
+                  "i18n(stonehearth_ace:data.gm.campaigns.frostfeast_ace.event_season_override_offer.dialog_tree_info.dialog_nodes.msg1.choice_000)": {
+                     "out_edge": "event_season_override",
+                     "ordinal": 1
+                  },
+                  "i18n(stonehearth_ace:data.gm.campaigns.frostfeast_ace.event_season_override_offer.dialog_tree_info.dialog_nodes.msg1.choice_001)": {
+                     "ordinal": 2
+                  }
+               }
+            }
+         }
+      }
+   }
+}

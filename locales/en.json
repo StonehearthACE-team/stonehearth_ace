@@ -3176,6 +3176,21 @@
                         }
                      }
                   }
+               },
+               "event_season_override_offer": {
+                  "dialog_tree_info": {
+                     "dialog_nodes": {
+                        "msg1": {
+                           "bulletin_title": "❄️ Frostfeast Season ❄️",
+                           "dialog_title": "Winter is coming!",
+                           "bulletin_message": {
+                              "000": "While available at any time, Frostfeast is at its best during the Winter, when the warmth of lights and its traditional colors are bright against the stark, soft falling snow... Would you like to override the seasonal cycle with an endless Winter during the event?<p><span class='smaller'>If you accept, the current season will shift to Winter and it will remain so until the event is over, at which point it will simply revert to whatever season the calendar date dictates.</span>"
+                           },
+                           "choice_000": "✔️ Accept",
+                           "choice_001": "❌ Refuse"
+                        }
+                     }
+                  }
                }
             },
             "mountain_folk": {
@@ -8835,7 +8850,7 @@
             "description": "Getting entangled in spider web! If this continues, they'll be stuck in a cocoon! Speed, Courage, Menace, Muscle and Stamina are slightly decreased.",
             "trapped": {
                "display_name": "Webbed (Trapped)",
-               "description": "Stuck in a spidersilk cocoon! Help!"
+               "description": "Stuck in a spidersilk cocoon! Help! Perhaps fire would do the trick?"
             }
          },
          "holding_net_trapped": {
@@ -8884,6 +8899,16 @@
          "toxin_resist_consumption": {
             "display_name": "Contaminant Resistance (Consumption)",
             "description": "This hearthling is protected against all poisons, minor infections and weak or moderate toxins while it lasts."
+         },
+         "ignition": {
+            "ignited_buff": {
+               "display_name": "Ignited",
+               "description": "Being completely consumed by bright flames! Nothing can stop it now..."
+            },
+            "ignited_rage_buff": {
+               "display_name": "Ignited (Enraged)",
+               "description": "Being completely consumed by bright flames! Nothing can stop it now...<ul><li>This creature is on a rampage! They're much stronger, faster and will not back down</li><li>They will perish by burning down completely when this debuff's timer expires</li><li>If they burn down completely, there will be no loot left. Defeat them through honorable combat if their loot is desired!</li></ul>"
+            }
          }
       },
       "loadouts": {
@@ -25918,6 +25943,18 @@
             "summon_tornado": {
                "display_name": "Summoned Tornado",
                "description": "How did you click me?!"
+            },
+            "coal_golem": {
+               "display_name": "Coal Golem",
+               "description": "Full of energy but always under pressure."
+            },
+            "little_brown_coal_golem": {
+               "display_name": "Brown Coaling",
+               "description": "On the verge of a burnout."
+            },
+            "little_coal_golem": {
+               "display_name": "Coaling",
+               "description": "What if... We use fire against them?"
             }
          },
          "avian": {
@@ -30278,7 +30315,8 @@
             }
          },
          "calendar": {
-            "season_no_reamining_days": "Ends today."
+            "season_no_reamining_days": "Ends today.",
+            "season_override": "Who knows when will this season end?"
          },
          "pet_manager": {
             "title": "Pet Overview",
@@ -30764,6 +30802,8 @@
             "search_description_description": "Include the descriptions of the crafted items in the search filter.",
             "search_ingredients": "Ingredients",
             "search_ingredients_description": "Include the names of ingredients in the search filter.",
+            "search_jobs": "Jobs",
+            "search_jobs_description": "Include the names of jobs that can use that crafted item in the search filter.",
             "search_title_and_description": "Titles and Descriptions",
             "search_title_and_description_description": "Include the titles of crafting recipes and the descriptions of crafted items in the search filter.",
             "search_title_and_ingredients": "Titles and Ingredients",

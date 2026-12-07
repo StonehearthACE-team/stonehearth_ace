@@ -1,0 +1,24 @@
+{
+   "type": "buff",
+   "axis": "debuff",
+   "display_name": "i18n(stonehearth_ace:data.buffs.ignition.ignited_buff.display_name)",
+   "description": "i18n(stonehearth_ace:data.buffs.ignition.ignited_buff.description)",
+   "icon": "file(ignited_buff.png)",
+   "effect": "stonehearth_ace:effects:debuff_added:ignition",
+   "restore_effect": true,
+   "duration": "1h",
+   "script": "stonehearth:buff_scripts:periodic_health_modification",
+   "script_info": {
+      "health_change": -0.2,
+      "pulse": "2m+2m",
+      "pulse_immediately": false,
+      "pulse_on_destroy": false,
+      "is_percentage": true
+   },
+   "disallowed_buffs": [
+      "stonehearth:buffs:archer:fire_arrow"
+   ],
+   "disallowed_categories": [
+      "on_fire"
+   ]
+}
