@@ -121,6 +121,7 @@ $.widget( "stonehearth.stonehearthItemPalette", {
 
       self.searchBox.append(self.searchInput);
       self.searchContainer.append(self.searchBox);
+      self.searchContainer.show();
    },
 
    // ACE: handle "wanted items" functionality for shop dialogs
@@ -399,7 +400,7 @@ $.widget( "stonehearth.stonehearthItemPalette", {
    _updateAllItemsSearchFilter: $.throttle(500, function() {
       var self = this;
       var search = self.searchInput && self.searchInput.val().toLowerCase();
-      if (search && search.length > 1) {
+      if (search && search.length > 0) {
          radiant.each(self._itemElements, function(uri, elements) {
             radiant.each(elements, function(quality, $el) {
                var parent = $el && $el.parent() && $el.parent().parent();
