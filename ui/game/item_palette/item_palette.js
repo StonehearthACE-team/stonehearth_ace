@@ -30,19 +30,19 @@ $.widget( "stonehearth.stonehearthItemPalette", {
       self._itemElements = {};
       self._categoryElements = {};
 
-      self.searchContainer = $('<div>')
-         .addClass('itemPaletteSearchContainer');
-
       self.scrollContainer = $('<div>')
          .addClass('itemPaletteScrollContainer');
+
+      self.searchContainer = $('<div>')
+         .addClass('itemPaletteSearchContainer');
 
       self.palette = $('<div>')
          .addClass('itemPalette');
 
       self.scrollContainer.append(self.palette);
 
-      self.element.append(self.searchContainer);
       self.element.append(self.scrollContainer);
+      self.element.append(self.searchContainer);
 
       function handleClick(itemSelected, e, callback) {
          radiant.call('radiant:play_sound', { 'track': 'stonehearth:sounds:ui:start_menu:popup' });

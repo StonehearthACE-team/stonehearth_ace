@@ -230,6 +230,7 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
          //       }
          // }
       });
+      self._inventoryPalette.stonehearthItemPalette('showSearchFilter');
 
       self._ingredientPalette = self.$('#ingredientPalette').stonehearthItemPalette({
          cssClass: 'inventoryItem',

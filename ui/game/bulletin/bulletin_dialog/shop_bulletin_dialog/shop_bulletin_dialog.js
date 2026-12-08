@@ -198,6 +198,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
             self._doBuy(1);
          }
       });
+      self._buyPalette.stonehearthItemPalette('showSearchFilter');
    },
 
    _updateInventory: function() {
