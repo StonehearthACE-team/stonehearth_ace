@@ -29,7 +29,13 @@
                "message": "i18n(stonehearth_ace:data.gm.campaigns.firstbloom.campaign_end_dialogue.dialog_tree_info.dialog_nodes.msg2.bulletin_message.00)",
                "choices": {
                   "i18n(stonehearth_ace:data.gm.campaigns.firstbloom.campaign_end_dialogue.dialog_tree_info.dialog_nodes.msg2.choice_000)": {
-                     "out_edge": "daffodil_unlock"
+                     "out_edge": {
+                        "type": "trigger_many",
+                        "out_edges": [
+                           "event_clear_season_override",
+                           "daffodil_unlock"
+                        ]
+                     }
                   }
                }
             }

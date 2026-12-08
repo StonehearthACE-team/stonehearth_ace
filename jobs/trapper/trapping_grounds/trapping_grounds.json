@@ -4,7 +4,7 @@
       "stonehearth:trapping_grounds": {
          "max_traps": 4,
          "min_distance_between_traps": 12,
-         "check_traps_interval": "8h+4h",
+         "check_traps_interval": "8h+6h",
          "trappable_animals": {
             "critters": {
                "name": "i18n(stonehearth_ace:data.trapping.all_trappable_animals.trappable_animals.critters.name)",
@@ -27,7 +27,7 @@
             "medium": {
                "name": "i18n(stonehearth_ace:data.trapping.all_trappable_animals.trappable_animals.medium.name)",
                "description": "i18n(stonehearth_ace:data.trapping.all_trappable_animals.trappable_animals.medium.description)",
-               "icon": "/stonehearth/entities/critters/red_fox_wolf/red_fox_wolf.png",               
+               "icon": "/stonehearth/entities/critters/red_fox_wolf/red_fox_wolf.png",
                "ordinal": 3,
                "level_requirement": 3,
                "experience_multiplier": 2,
@@ -36,7 +36,7 @@
             "big_game": {
                "name": "i18n(stonehearth_ace:data.trapping.all_trappable_animals.trappable_animals.big_game.name)",
                "description": "i18n(stonehearth_ace:data.trapping.all_trappable_animals.trappable_animals.big_game.description)",
-					"icon": "/stonehearth/entities/critters/deer_horned/deer_horned.png", 
+               "icon": "/stonehearth/entities/critters/deer_horned/deer_horned.png",
                "ordinal": 4,
                "level_requirement": 5,
                "experience_multiplier": 2.4,
@@ -53,104 +53,104 @@
             }
          },
          "trappable_animal_weights": {
-				"critters": {
-               "stonehearth:rabbit": 100,            
+            "critters": {
+               "stonehearth:rabbit": 100,
                "stonehearth:squirrel": 100,
-					"stonehearth:racoon": 75,  
-					"stonehearth_ace:duck:wild": 35,
-					"stonehearth:red_fox_wolf": 25
+               "stonehearth:racoon": 75,
+               "stonehearth_ace:duck:wild": 35,
+               "stonehearth:red_fox_wolf": 25
             },
             "bugs": {
                "stonehearth:beetle": 100,
                "stonehearth:bitsy_ant": 75,
-					"stonehearth:doodles": 0
+               "stonehearth:doodles": 0
             },
             "medium": {
-					"stonehearth:red_fox_wolf": 100,
+               "stonehearth:red_fox_wolf": 100,
                "stonehearth:monsters:forest:boar": 60,
-					"stonehearth:deer": 100,
+               "stonehearth:deer": 100,
                "stonehearth_ace:deer:young": 60,
-					"stonehearth_ace:sheep:wild": 50,
-					"stonehearth_ace:turkey:wild": 15
+               "stonehearth_ace:sheep:wild": 50,
+               "stonehearth_ace:turkey:wild": 15
             },
             "big_game": {
                "stonehearth:deer": 20,
                "stonehearth_ace:deer:young": 40,
-               "stonehearth:deer_horned": 75, 
-					"stonehearth_ace:moomoo:wild": 50,
-					"stonehearth_ace:turkey:wild": 15,
-					"stonehearth:monsters:forest:boar": 75,					
+               "stonehearth:deer_horned": 75,
+               "stonehearth_ace:moomoo:wild": 50,
+               "stonehearth_ace:turkey:wild": 15,
+               "stonehearth:monsters:forest:boar": 75,
                "stonehearth_ace:monsters:forest:bear": 10,
                "stonehearth_ace:monsters:forest:bear_cub": 20
             },
             "exotic": {
                "stonehearth:monsters:avian:duckduck": 35,
-					"stonehearth:monsters:avian:ostrich": 40,
-					"stonehearth_ace:turkey:wild": 20,
-					"stonehearth_ace:monsters:forest:alligator:young": 25
+               "stonehearth:monsters:avian:ostrich": 40,
+               "stonehearth_ace:turkey:wild": 20,
+               "stonehearth_ace:monsters:forest:alligator:young": 25
             }
          },
          "seasonal_trappable_animal_weights": {
-				"spring": {
-					"medium": {
+            "spring": {
+               "medium": {
                   "stonehearth:monsters:forest:boar": 80
                },
                "big_game": {
                   "stonehearth:monsters:forest:boar": 90
                }
-				},
-				"summer": {
-					"exotic": {
+            },
+            "summer": {
+               "exotic": {
                   "stonehearth_ace:monsters:forest:alligator:young": 50
                }
             },
-				"autumn": {
-					"bugs": {
+            "autumn": {
+               "bugs": {
                   "stonehearth:doodles": 25
                },
-					"medium": {
+               "medium": {
                   "stonehearth_ace:turkey:wild": 50
                },
-					"big_game": {
+               "big_game": {
                   "stonehearth_ace:turkey:wild": 40
                },
-					"exotic": {
+               "exotic": {
                   "stonehearth_ace:turkey:wild": 55
                }
             },
             "winter": {
-					"bugs": {
+               "bugs": {
                   "stonehearth:doodles": 50
                },
                "medium": {
                   "stonehearth_ace:monsters:forest:bear_cub": 0
                },
                "big_game": {
-						"stonehearth:deer_horned": 100, 
+                  "stonehearth:deer_horned": 100,
                   "stonehearth_ace:monsters:forest:bear": 0,
-						"stonehearth_ace:monsters:forest:bear_cub": 0
+                  "stonehearth_ace:monsters:forest:bear_cub": 0
                },
-					"exotic": {
+               "exotic": {
                   "stonehearth_ace:monsters:forest:alligator:young": 0
                }
             }
          },
          "terrain_spawn_intervals": {
             "rock": {
-               "spawn_interval_min": "120m",
-               "spawn_interval_max": "210m"
+               "spawn_interval_min": "300m",
+               "spawn_interval_max": "530m"
             },
             "grass": {
-               "spawn_interval_min": "50m",
-               "spawn_interval_max": "90m"
+               "spawn_interval_min": "80m",
+               "spawn_interval_max": "150m"
             },
             "dirt": {
-               "spawn_interval_min": "70m",
-               "spawn_interval_max": "120m"
+               "spawn_interval_min": "140m",
+               "spawn_interval_max": "240m"
             },
             "default": {
-               "spawn_interval_min": "60m",
-               "spawn_interval_max": "100m"
+               "spawn_interval_min": "120m",
+               "spawn_interval_max": "200m"
             }
          },
          "seasonal_spawn_interval_multipliers": {
@@ -175,7 +175,7 @@
             "stonehearth:doodles": true
          }
       },
-      "stonehearth_ace:output": {}
+      "stonehearth_ace:output": { }
    },
    "entity_data": {
       "movement_modifier_shape": {
