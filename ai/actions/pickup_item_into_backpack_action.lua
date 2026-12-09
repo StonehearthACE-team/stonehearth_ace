@@ -19,7 +19,7 @@ PickupItemIntoBackpack.priority = 0
 
 function PickupItemIntoBackpack:start_thinking(ai, entity, args)
    local sc = entity:get_component('stonehearth:storage')
-   if sc and not sc:is_full() then
+   if sc and (args.is_restocking or not sc:is_full()) then
       ai:set_think_output()
    end
 end

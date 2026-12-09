@@ -59,30 +59,28 @@ local function make_storage_filter_fn(entity, args_filter_fn, owner_player_id, i
 end
 
 local function make_storage_rating_fn(item_filter_fn, item_rating_fn)
-   if item_rating_fn then
-      return function(storage_entity, entity)
-            local storage = storage_entity:get_component('stonehearth:storage')
-            local storage_location = radiant.entities.get_world_grid_location(storage_entity)
+   item_rating_fn = item_rating_fn or function() return 1 end
+   return function(storage_entity, entity)
+      local storage = storage_entity:get_component('stonehearth:storage')
+      local storage_location = radiant.entities.get_world_grid_location(storage_entity)
 
-            local best_rating = 0
-            local is_max_rating_fn = function(id, item)
-                  local rating = item_rating_fn(item, entity, nil, storage_location)  -- HACK: 3rd/4th args only used by InventoryService.rate_item().
-                  if rating > best_rating then
-                     best_rating = rating
-                     if rating == 1 then
-                        return true
-                     end
-                  end
+      local best_rating = 0
+      local is_max_rating_fn = function(id, item)
+            if not stonehearth.ai:can_acquire_ai_lease(item, entity) then
+               return
+            end
+            local rating = item_rating_fn(item, entity, nil, storage_location)  -- HACK: 3rd/4th args only used by InventoryService.rate_item().
+            if rating > best_rating then
+               best_rating = rating
+               if rating == 1 then
+                  return true
                end
-            
-            storage:eval_best_passing_item(item_filter_fn, is_max_rating_fn)
-
-            return best_rating
+            end
          end
-   else
-      return function()
-         return 1
-      end
+      
+      storage:eval_best_passing_item(item_filter_fn, is_max_rating_fn)
+
+      return best_rating
    end
 end
 

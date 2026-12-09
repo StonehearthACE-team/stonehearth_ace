@@ -4,7 +4,7 @@ local NearbyItemSearch = radiant.class()
 
 local get_world_location = radiant.entities.get_world_location
 
-function NearbyItemSearch:__init(player_id, src_entity, filter_fn, inclusion_filter_fn, exclusion_filter, max_results, done_cb, rating_fn)
+function NearbyItemSearch:__init(player_id, src_entity, filter_fn, inclusion_filter_fn, exclusion_filter, max_results, done_cb, rating_fn, is_higher_priority_fn)
    self._player_id = player_id
    self._entity = src_entity
    self._filter_fn = filter_fn
@@ -16,6 +16,7 @@ function NearbyItemSearch:__init(player_id, src_entity, filter_fn, inclusion_fil
    self._inclusion_filter_fn = inclusion_filter_fn
    self._exclusion_filter = exclusion_filter
    self._rating_fn = rating_fn
+   self._is_higher_priority_fn = is_higher_priority_fn
 
    -- Start looking around us on the ground by default.
    self._ground_item_finder = self:_search(self._entity, self._filter_fn,
@@ -30,6 +31,9 @@ function NearbyItemSearch:__init(player_id, src_entity, filter_fn, inclusion_fil
    self._timeout_timer = stonehearth.calendar:set_timer('nearby item timeout', '30m', function()
          self:_done_searching()
       end)
+   if not self._done_cb then
+      self:_cleanup()
+   end
 end
 
 function NearbyItemSearch:destroy()
@@ -65,6 +69,9 @@ function NearbyItemSearch:_exhausted_ground_item_finder()
 
    if stonehearth.ai:fast_call_filter_fn(is_valid_storage_predicate, self._entity) then
       process_storage(self._entity)
+      if not self._done_cb then
+         return
+      end
    end
 
    self._storage_item_finder = self:_search(self._entity, is_valid_storage_predicate, process_storage, function()
@@ -94,6 +101,7 @@ end
 function NearbyItemSearch:_add_result(item)
    local item_id = item:get_id()
    if item ~= self._entity and not self._result_ids[item_id] and not self._exclusion_filter[item_id] and
+         (not self._is_higher_priority_fn or self._is_higher_priority_fn(item)) and
          stonehearth.ai:fast_call_filter_fn(self._inclusion_filter_fn, item) then
       self._result_ids[item_id] = true
       local rating = self._rating_fn and self._rating_fn(item)
