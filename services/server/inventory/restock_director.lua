@@ -56,7 +56,9 @@ function RestockDirector:__init(inventory, allow_stored, storage_predicate)
    self._director_name = allow_stored and 'INPUT_BIN' or 'RESTOCK'
    self._restocked_item_tracker = self._inventory:get_item_tracker('stonehearth:restocked_item_tracker')
    self._is_storage_predicate = storage_predicate  -- Not used for caches, so no need to filter_from_key().
-   self._is_restockable_predicate_key = tostring(self)  -- Important: unique for each instance, even when recreated for tests!
+   -- WARNING: if we ever create an inventory controller outside of the singular creation process in the inventory service,
+   -- this restockable predicate key may no longer be this simple
+   self._is_restockable_predicate_key = self._player_id .. ':' .. self._director_name  -- tostring(self)  -- Important: unique for each instance, even when recreated for tests!
    self._is_restockable_predicate = stonehearth.ai:filter_from_key('restock_director', self._is_restockable_predicate_key, self:_make_is_restockable_predicate(allow_stored))
    self._normal_item_quality = stonehearth.constants.item_quality.NORMAL
 
@@ -89,6 +91,7 @@ function RestockDirector:__init(inventory, allow_stored, storage_predicate)
    self._item_rating_cache_clear_interval = nil
    self._errand_last_validated = {}  -- errand_id -> timestamp for valid errands
    self._last_success_time = stonehearth.calendar:get_elapsed_time()
+   self._last_consider_time = self._last_success_time
 
    -- Set listeners for storage changes.
    table.insert(self._storage_listeners, radiant.events.listen(self._inventory, 'stonehearth:inventory:storage_added', function(e)
@@ -116,6 +119,12 @@ function RestockDirector:destroy()
       listener:destroy()
    end
    self._storage_listeners = {}
+   for _, entry in pairs(self._storages_by_filter) do
+      for _, listener in pairs(entry.fullness_listeners) do
+         listener:destroy()
+      end
+   end
+   self._storages_by_filter = {}
    if self._item_filter_finder then
       self._item_filter_finder:destroy()
       self._item_filter_finder = nil
@@ -139,6 +148,7 @@ function RestockDirector:get_errand(errand_id)
 end
 
 function RestockDirector:take_errand_to_consider(entity, maybe_errand_id)
+   self._last_consider_time = stonehearth.calendar:get_elapsed_time()
    -- Find the best errand for this entity.
    local entity_location = get_world_location(entity)
 
@@ -316,6 +326,10 @@ function RestockDirector:get_last_success_time()
    return self._last_success_time
 end
 
+function RestockDirector:get_idle_time()
+   return self._last_consider_time - self._last_success_time
+end
+
 function RestockDirector:_ensure_started()
    if self._started then
       return
@@ -470,6 +484,9 @@ function RestockDirector:_on_storage_added(storage_entity)
    end
 
    entry.fullness_listeners[storage_id] = radiant.events.listen(storage_entity, 'stonehearth:storage:fullness_changed', function(is_full)
+            -- we only care about whether it becomes full; if it becomes not full,
+            -- allow any failed/reconsider items to be checked in their own time instead of immediately
+            -- because potentially more space will be created and allow for a bigger restock errand
             if is_full then
                -- Can't use this storage anymore, so cancel any errands for it.
                for errand_id, errand in pairs(self._errands) do
@@ -789,12 +806,8 @@ function RestockDirector:_generate_next_errand()
 
    local best_storage_component = best_storage:get('stonehearth:storage')
    local storage_priority = best_storage_component:get_input_bin_priority()
-   local best_filter_fn = function(item)
-      if self:_is_higher_priority_for_item(item, search_src_entity, storage_priority) then
-         return filter_fn(item)
-      else
-         return false
-      end
+   local is_higher_priority_fn = function(item)
+      return self:_is_higher_priority_for_item(item, search_src_entity, storage_priority)
    end
 
    local prioritize_high_quality = best_storage_component:get_prioritize_restocking_high_quality()
@@ -813,7 +826,7 @@ function RestockDirector:_generate_next_errand()
    local target_item_id = target_item:get_id()
    self._covered_items[target_item_id] = errand_id  -- Need to do this before the search so we don't choose this as an extra item.
    local storage_space_lease = best_storage:get_component('stonehearth:storage'):reserve_space(nil, 'restock errand')  -- Get an initial lease for one item.
-   self._active_nearby_item_search = NearbyItemSearch(self._player_id, search_src_entity, best_filter_fn, self._is_restockable_predicate, self._covered_items, MAX_EXTRA_ITEMS, function(extra_items)
+   self._active_nearby_item_search = NearbyItemSearch(self._player_id, search_src_entity, filter_fn, self._is_restockable_predicate, self._covered_items, MAX_EXTRA_ITEMS, function(extra_items)
          local item_location = get_world_location(search_src_entity)
          if item_location and get_world_location(best_storage) then  -- The target item may have gotten moved/destroyed while we were searching.
             -- Replace the initial lease with one that also includes the extra items, if possible.
@@ -861,9 +874,16 @@ function RestockDirector:_generate_next_errand()
             self._failed_items[target_item_id] = target_item
          end
 
+         if not self._errands[errand_id] then
+            self._covered_items[target_item_id] = nil
+         end
          self._active_nearby_item_search = nil
          self:_mark_ready_to_generate_new_errands()
-      end, rating_fn)
+      end, rating_fn, is_higher_priority_fn)
+   if not self._active_nearby_item_search._done_cb then
+      self._covered_items[target_item_id] = nil
+      self._active_nearby_item_search = nil
+   end
 end
 
 -- if the item is currently in a storage, either it doesn't match the filter or this is the input_bin restock director

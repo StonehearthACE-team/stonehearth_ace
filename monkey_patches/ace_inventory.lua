@@ -170,28 +170,28 @@ function AceInventory:_create_restock_directors()
    local RESTOCK_DIRECTOR_INTERVAL = '30m'
    local RESTOCK_DIRECTOR_MAX_IDLE_TIME = stonehearth.calendar:parse_duration('3h')
 
-   local make_restock_director = function(type, allow_stored, predicate)
+   local make_restock_director = function(rd_type, allow_stored, predicate)
       local director = RestockDirector(self, allow_stored, predicate)
-      self._restock_directors[type] = director
+      self._restock_directors[rd_type] = director
 
       -- Desperate times require desperate measure. For unclear reasons sometimes after a while the restock director gets stuck.
       -- So if it does, we reboot the whole thing.
       -- No, I'm not proud of this.
-      self._restock_director_watchdogs[type] = stonehearth.calendar:set_interval('restock director watchdog', RESTOCK_DIRECTOR_INTERVAL, function()
-            if director:has_items_in_queue() and stonehearth.calendar:get_elapsed_time() - director:get_last_success_time() > RESTOCK_DIRECTOR_MAX_IDLE_TIME then
+      self._restock_director_watchdogs[rd_type] = stonehearth.calendar:set_interval('restock director watchdog', RESTOCK_DIRECTOR_INTERVAL, function()
+            if director:has_items_in_queue() and director:get_idle_time() > RESTOCK_DIRECTOR_MAX_IDLE_TIME then
                -- Hasn't suceessfully restocked in a while despite having items in the queue. Reboot the whole darn thing.
                log:error('Restock director stuck. Rebooting it...')
                director:destroy()
                director = RestockDirector(self, allow_stored, predicate)
-               self._restock_directors[type] = director
+               self._restock_directors[rd_type] = director
             end
          end)
    end
 
    make_restock_director(constants.inventory.restock_director.types.RESTOCK, false, function(storage)
          if storage and not storage:get_ignore_restock() and storage:is_public() then
-            local type = storage:get_type()
-            return type ~= 'output_crate' and type ~= 'input_crate'
+            local s_type = storage:get_type()
+            return s_type ~= 'output_crate' and s_type ~= 'input_crate'
          end
          return false
       end)
