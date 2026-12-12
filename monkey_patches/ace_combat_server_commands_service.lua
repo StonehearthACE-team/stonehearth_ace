@@ -6,7 +6,7 @@ function AceCombatServerCommandsService:cancel_order_on_target(player_id, target
    local get_work_player_id = radiant.entities.get_work_player_id
 
    for id, command in pairs(self._sv.individual_commands) do
-      if get_work_player_id(command.entity) == player_id and command.target == target then
+      if get_work_player_id(command.entity) == player_id and radiant.entities.is_entity(command.target) and command.target == target then
          self:_cancel_order_on_entity(command.entity)
       end
    end

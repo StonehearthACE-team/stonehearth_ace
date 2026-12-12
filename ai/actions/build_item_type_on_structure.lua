@@ -123,11 +123,14 @@ function BuildItemTypeOnStructure:_try_next_entry(ai, entity)
    local prev_key = item_types[self._item_type_cursor] and self._item_type_cursor or nil
    self._item_type_cursor, entry = next(item_types, prev_key)
 
+   if self._restart_timer then
+      self._restart_timer:destroy()
+      self._restart_timer = nil
+   end
+
    if not self._item_type_cursor then
       -- We've run through the entire list of items to place.  Take a breath, then start again.
       self._restart_timer = radiant.set_realtime_timer('place_item_type_2 restart', RESTART_TIMEOUT, function()
-         self._restart_timer:destroy()
-         self._restart_timer = nil
          self:_try_next_entry(ai, entity)
       end)
 
@@ -162,11 +165,6 @@ function BuildItemTypeOnStructure:_try_next_entry(ai, entity)
       ai:clear_think_output()
       ai:reject('fail safe timeout hit')
    end)
-
-   if self._restart_timer then
-      self._restart_timer:destroy()
-      self._restart_timer = nil
-   end
 
    if self._items_changed_listener then
       self._items_changed_listener:destroy()

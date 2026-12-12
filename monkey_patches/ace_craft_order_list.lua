@@ -249,6 +249,11 @@ function AceCraftOrderList:add_order(player_id, recipe, condition, building, ass
       end
    end
 
+   -- because of the way the UI works with min_stacks, we may need to replace the ingredient count
+   for _, ingredient in pairs(recipe.ingredients) do
+      ingredient.count = ingredient.original_count or ingredient.count
+   end
+
    if not self:_should_auto_queue_recipe_dependencies(player_id) then
       return self:insert_order(player_id, recipe, condition, nil, building)
    end
@@ -262,11 +267,6 @@ function AceCraftOrderList:add_order(player_id, recipe, condition, building, ass
    -- Process the recipe's ingredients to see if the crafter has all she needs for it
    for _, ingredient in pairs(recipe.ingredients) do
       local ingredient_id = ingredient.uri or ingredient.material
-
-      -- because of the way the UI works with min_stacks, we may need to replace the ingredient count
-      log:debug('checking ingredient "%s" with count %s (%s)', ingredient_id, ingredient.count, tostring(ingredient.original_count))
-      ingredient.count = ingredient.original_count or ingredient.count
-
       --log:debug('processing ingredient "%s"', ingredient_id)
 
       -- Step 1: `make`:

@@ -38,7 +38,11 @@ function AceBuildingDestructionJob:_create_banked_resource_entities(banked_resou
          if res then
             while num > 0 do
                local item = radiant.entities.create_entity(res, {owner = player_id})
-               num = num - item:get_component('stonehearth:stacks'):get_stacks()
+               local stacks_comp = item:get_component('stonehearth:stacks')
+               num = num - stacks_comp:get_stacks()
+               if num < 0 then
+                  stacks_comp:add_stack(num)
+               end
                items[item:get_id()] = item
             end
          end

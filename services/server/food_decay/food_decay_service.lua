@@ -315,6 +315,10 @@ function FoodDecayService:debug_decay_to_next_stage(entity)
    end
 
    local decay_tuning = radiant.entities.get_entity_data(entity, 'stonehearth:food_decay')
+   if not decay_tuning or not decay_tuning.decay_stages then
+      return false
+   end
+
    local largest_trigger_value = 0
    local decay = food_decay_data.decay
    for _, decay_stage in pairs(decay_tuning.decay_stages) do

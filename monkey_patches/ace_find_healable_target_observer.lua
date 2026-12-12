@@ -54,7 +54,7 @@ function AceFindHealableTargetObserver:_heal_target(target)
          -- we're already healing that target, nothing to do
          assert(target == self._task:get_args().target)
          return
-      elseif current_target_in_combat and not target_in_combat then
+      elseif current_target_in_combat and target and not target_in_combat then
          -- we're currently healing a combat target, and we found a non-combat target, so ignore the new one
          return
       end
