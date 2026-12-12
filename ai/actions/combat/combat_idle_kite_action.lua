@@ -30,6 +30,11 @@ function CombatIdleKite:start_thinking(ai, entity, args)
    local entity_location = radiant.entities.get_world_location(entity)
    local target_location = radiant.entities.get_world_location(target)
 
+   -- one or both not in world
+   if not entity_location or not target_location then
+      return
+   end
+
    -- check elevation
    if entity_location.y > target_location.y + 3 then
       return

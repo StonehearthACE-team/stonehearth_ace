@@ -122,9 +122,8 @@ function UseEquippedConsumable:_destroy_listeners()
 end
 
 function UseEquippedConsumable:run(ai, entity, args)
-   local equipment_comp = entity:get_component('stonehearth:equipment')
-   local consumable = equipment_comp and equipment_comp:get_item_in_slot('consumable')
-   if consumable then
+   local consumable = self._equipped_consumable
+   if self._ready and consumable and consumable:is_valid() and self._recheck_fn and self._recheck_fn() then
       if ConsumablesLib.use_consumable(consumable, entity, entity) then
          local data = ConsumablesLib.get_consumable_data(consumable)
          if data.use_effect then
