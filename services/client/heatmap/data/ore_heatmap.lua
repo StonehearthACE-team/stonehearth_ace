@@ -68,8 +68,10 @@ end
 function OreHeatmap:_do_initialization(player_id, fn_callback)
    _radiant.call_obj('stonehearth.town', 'get_town_entity_command', player_id)
       :done(function(response)
-         self._town = response.town
-         self:_check_initialized_done(fn_callback)
+         if response.town and type(response.town.get_data) == 'function' then
+            self._town = response.town
+            self:_check_initialized_done(fn_callback)
+         end
       end)
 end
 

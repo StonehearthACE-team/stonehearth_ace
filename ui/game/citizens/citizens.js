@@ -967,7 +967,7 @@ App.StonehearthCitizenTasksContainerView = App.StonehearthCitizenRowContainerVie
             return x['stonehearth:work_order'] && (x['stonehearth:work_order'].work_order_refs.mine && x['stonehearth:work_order'].work_order_statuses.mine != 'disabled') ? 1 : 0;
          },
          'gather-enabled': function(x) {
-            return x['stonehearth:work_order'] && (x['stonehearth:work_order'].work_order_refs.mine && x['stonehearth:work_order'].work_order_statuses.gather != 'disabled') ? 1 : 0;
+            return x['stonehearth:work_order'] && (x['stonehearth:work_order'].work_order_refs.gather && x['stonehearth:work_order'].work_order_statuses.gather != 'disabled') ? 1 : 0;
          },
          'build-enabled': function(x) {
             return x['stonehearth:work_order'] && (x['stonehearth:work_order'].work_order_refs.build && x['stonehearth:work_order'].work_order_statuses.build != 'disabled') ? 1 : 0;

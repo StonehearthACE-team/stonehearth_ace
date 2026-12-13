@@ -58,8 +58,16 @@ function AceHarvestCropAdjacent:_harvest_one_time(ai, entity)
    radiant.entities.turn_to_face(entity, self._crop)
    ai:execute('stonehearth:run_effect', { effect = 'fiddle' })
 
-   local crop_uri = self._crop:get_uri()
+   if not self._crop or not self._crop:is_valid() then
+      return false
+   end
+
    local crop_comp = self._crop:get_component('stonehearth:crop')
+   if not crop_comp then
+      return false
+   end
+
+   local crop_uri = self._crop:get_uri()
    local is_megacrop = crop_comp and crop_comp:is_megacrop()
 
    local harvest_count = self:_get_actual_spawn_count(entity)
