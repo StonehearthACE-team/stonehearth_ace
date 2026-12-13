@@ -166,12 +166,13 @@ function fixture_utils.get_cutter_from_uri(uri, rotation)
    if not region then
       return Region3()
    end
-   return fixture_utils.rotate_region(region, rotation, components['mob'].region_origin)
+   return fixture_utils.rotate_region(region, rotation, components['mob'] and components['mob'].region_origin)
 end
 
 function fixture_utils.bounds_origin_from_entity(entity)
    local json = _get_fixture_json(entity:get_uri())
-   local o = json.components['mob'].region_origin
+   local mob = json.components and json.components['mob']
+   local o = mob and mob.region_origin
 
    if not o then
       local bounds = _get_bounds_from_json(json)
@@ -183,7 +184,8 @@ end
 
 function fixture_utils.model_origin_from_entity(entity)
    local json = _get_fixture_json(entity:get_uri())
-   local o = json.components['mob'].model_origin
+   local mob = json.components and json.components['mob']
+   local o = mob and mob.model_origin
 
    if not o then
       return Point3(0, 0, 0)

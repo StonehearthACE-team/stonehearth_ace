@@ -35,8 +35,9 @@ function StatisticsComponent:get_stat(category, name, default)
    return category_stats and category_stats[name] or default
 end
 
-function StatisticsComponent:set_stat(category, name, value)
+function StatisticsComponent:set_stat(category, name, value, sync)
    self:_add_stat(category, name, value)
+   self:_trigger_on_changed(category, name, value, sync)
 end
 
 -- it's up to the caller to make sure that they're adding/incrementing stats of the right types

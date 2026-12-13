@@ -952,7 +952,9 @@ App.StonehearthCitizenCharacterSheetView = App.View.extend({
             return;
          }
          var tracker = self.get('model.stonehearth:storage.item_tracker');
-         self._backpackItemsPalette.stonehearthItemPalette('updateItems', tracker.tracking_data);
+         if (tracker) {
+            self._backpackItemsPalette.stonehearthItemPalette('updateItems', tracker.tracking_data);
+         }
       });
    }.observes('model.stonehearth:storage.item_tracker'),
 

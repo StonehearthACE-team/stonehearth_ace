@@ -4,7 +4,7 @@ local BatteryContext = require 'stonehearth.services.server.combat.battery_conte
 local AceSiegeAttackRanged = class()
 
 function AceSiegeAttackRanged:_shoot(attacker, target, weapon_data)
-   if not target:is_valid() then
+   if not target:is_valid() or not radiant.entities.get_world_location(target) then
       return
    end
 

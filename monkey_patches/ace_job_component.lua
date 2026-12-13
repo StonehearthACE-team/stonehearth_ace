@@ -402,6 +402,7 @@ function AceJobComponent:_equip_equipment(json, talisman_entity)
    
    local equipment_component = self._entity:add_component('stonehearth:equipment')
    if json and json.equipment then
+      self._sv._job_equipment = self._sv._job_equipment or {}
       local talisman_data = talisman_entity and radiant.entities.get_entity_data(talisman_entity, 'stonehearth_ace:promotion_talisman')
       local equipment_overrides = talisman_data and talisman_data.equipment_overrides or {}
       -- iterate through the equipment in the table, placing one item from each value

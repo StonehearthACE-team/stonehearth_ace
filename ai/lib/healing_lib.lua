@@ -91,7 +91,7 @@ function healing_lib.cure_conditions(target, cures_conditions, reduce_rank)
 end
 
 function healing_lib.heal_target(healer, target, health, guts)
-   if radiant.entities.get_health(target) > 0 then
+   if radiant.entities.get_health(target) > 0 and (radiant.entities.get_resource_percentage(target, 'guts') or 1) >= 1 then
       if health and health ~= 0 then
          local healed_amount = health * healing_lib.get_healing_multiplier(healer)
 
