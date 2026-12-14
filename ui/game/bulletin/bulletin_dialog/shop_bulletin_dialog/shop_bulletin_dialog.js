@@ -66,7 +66,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
                   }
                   self.set('gold', response.read_only_gold_amount);
                   self._updateBuyButtons();
-                  self._updateSellButtons();
+                  //self._updateSellButtons();
                });
          });
    },
@@ -115,7 +115,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
          row.addClass('selected');
          //self._selectedUri = row.attr('uri');
 
-         self._updateSellButton();
+         self._updateSellButtons();
       });
 
       self.$('#buy1Button').click(function() {
@@ -443,6 +443,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
          .done(function() {
             // play a 'chaching!' noise or something
             radiant.call('radiant:play_sound', {'track' : 'stonehearth:sounds:ui:start_menu:shop_buy'} )
+            self._updateBuyButtons();
          })
          .fail(function() {
             // play a 'bonk!' noise or something
@@ -456,13 +457,16 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
       var selected = self.$('#sellList .selected')
       var uri = selected.attr('uri');
       var quality = parseInt(selected.attr('item_quality'));
-      radiant.call('radiant:play_sound', {'track' : 'stonehearth:sounds:ui:start_menu:shop_sell'} )
 
       if (!uri) {
          return;
       }
 
       radiant.call_obj(shop, 'sell_item_command', uri, quality, quantity)
+         .done(function() {
+            radiant.call('radiant:play_sound', {'track' : 'stonehearth:sounds:ui:start_menu:shop_sell'} )
+            self._updateSellButtons();
+         })
          .fail(function() {
             // play a 'bonk!' noise or something
             radiant.call('radiant:play_sound', {'track' : 'stonehearth:sounds:ui:start_menu:shop_negative'} )
@@ -500,7 +504,7 @@ App.StonehearthShopBulletinDialog = App.StonehearthBaseBulletinDialog.extend({
       var self = this;
 
       var item = self.$('#sellList .selected')
-      var costStr = item.find('cost').html();
+      var costStr = item.find('.cost').html();
       var cost = costStr && parseInt(costStr.substr(0, costStr.length - 1)); // trim off the 'g' at the end
 
       if (!item || item.length == 0) {

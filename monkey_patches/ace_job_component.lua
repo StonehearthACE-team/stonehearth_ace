@@ -445,7 +445,7 @@ end
 function AceJobComponent:_drop_talisman(old_job_json)
    if old_job_json and not stonehearth.player:is_npc(self._entity) then
       local talisman_uri = self._sv.current_talisman_uri or old_job_json.talisman_uri
-      if talisman_uri then
+      if talisman_uri and talisman ~= '' then
          self._sv.current_talisman_uri = nil
          local location = radiant.entities.get_world_grid_location(self._entity)
          local player_id = radiant.entities.get_player_id(self._entity)

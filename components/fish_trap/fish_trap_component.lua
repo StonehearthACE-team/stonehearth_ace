@@ -59,6 +59,9 @@ function FishTrapComponent:_perform_server_setup()
       end)
    self:_update_settings_for_season()
    self:recheck_water_entity(true)
+   if not self._entity:is_valid() then
+      return
+   end
 
    if not self._entity:get_component('stonehearth:ghost_form') then
       self._transform_listener = radiant.events.listen(self._entity, 'stonehearth_ace:on_transformed', function()

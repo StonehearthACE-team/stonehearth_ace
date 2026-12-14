@@ -838,7 +838,11 @@ App.StonehearthTeamCrafterView = App.View.extend({
                self._destroyModifyOrderDiv();
             }
             else if (e.key == 'Enter') {
-               var val = Math.min(99, Math.max(1, parseInt($modifyAmount.val())));
+               var val = parseInt($modifyAmount.val());
+               if (!val) {
+                  return;
+               }
+               val = Math.min(99, Math.max(1, val));
                if (val != orderAmount) {
                   radiant.call('stonehearth_ace:modify_order_amount', self.get('model.alias'), orderId, val);
                }
