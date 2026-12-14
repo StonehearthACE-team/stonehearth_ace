@@ -21,15 +21,19 @@ function AddLoneWanderer:start(ctx, data)
 end
 
 function AddLoneWanderer:_get_fallback_spawn_location()
-   local town_center = stonehearth.town:get_town(self._sv.player_id):get_landing_location()
-   -- search from max_y to avoid tunnels
-   local max_y = radiant.terrain.get_terrain_component():get_bounds().max.y
-   local proposed_location = radiant.terrain.get_point_on_terrain(Point3(town_center.x, max_y, town_center.z))
-   local spawn_location, found = radiant.terrain.find_placement_point(proposed_location, 20, 30)
-   if not found then
-      spawn_location = radiant.terrain.find_placement_point(town_center, 1, 7)
+   if not self._sv.fallback_location then
+      local town_center = stonehearth.town:get_town(self._sv.player_id):get_landing_location()
+      -- search from max_y to avoid tunnels
+      local max_y = radiant.terrain.get_terrain_component():get_bounds().max.y
+      local proposed_location = radiant.terrain.get_point_on_terrain(Point3(town_center.x, max_y, town_center.z))
+      local spawn_location, found = radiant.terrain.find_placement_point(proposed_location, 20, 30)
+      if not found then
+         spawn_location = radiant.terrain.find_placement_point(town_center, 1, 7)
+      end
+      self._sv.fallback_location = spawn_location
    end
-   return spawn_location
+
+   return self._sv.fallback_location
 end
 
 function AddLoneWanderer:_find_location_callback(op, location)
@@ -38,7 +42,7 @@ function AddLoneWanderer:_find_location_callback(op, location)
    elseif op == 'set_location' then
       self:_place_citizen(location)
    elseif op == 'abort' then
-      self:_place_citizen(self._fallback_location)
+      self:_place_citizen(self:_get_fallback_spawn_location())
    else
       radiant.error('unknown op "%s" in choose_location_outside_town callback', op)
    end
@@ -61,7 +65,7 @@ function AddLoneWanderer:_check_location(location)
    end
 
    -- Check that it's reachable from the center of town.
-   if not _radiant.sim.topology.are_strictly_connected(location, self._fallback_location, 0) then
+   if not _radiant.sim.topology.are_strictly_connected(location, self:_get_fallback_spawn_location(), 0) then
       return false
    end
    
@@ -69,7 +73,6 @@ function AddLoneWanderer:_check_location(location)
 end
 
 function AddLoneWanderer:_find_spawn_location()
-   self._fallback_location = self:_get_fallback_spawn_location()
    self._sv.searcher = radiant.create_controller('stonehearth:game_master:util:choose_location_outside_town',
                                               64, 128,
                                               radiant.bind(self, '_find_location_callback'),

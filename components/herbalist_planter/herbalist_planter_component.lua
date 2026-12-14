@@ -490,6 +490,10 @@ function HerbalistPlanterComponent:_create_product(items, options, location)
 end
 
 function HerbalistPlanterComponent:_create_products(harvester, product_uri, quantity, loot_table_data)
+   if quantity <= 0 then
+      return
+   end
+   
    local input = harvester or self._entity
    local location = radiant.entities.get_world_grid_location(input)
    
@@ -501,16 +505,15 @@ function HerbalistPlanterComponent:_create_products(harvester, product_uri, quan
       quality = self:_get_quality(),
    }
    local items
-   if product_uri and quantity > 0 then
+   if product_uri then
       items = self:_create_product({[product_uri] = quantity}, output_options, location)
    end
 
    local loot_table_items
-   local loot_table_quantity = math.min(quantity, self._storage:get_capacity() - self._storage:get_num_items())
-   if loot_table_data and loot_table_quantity > 0 then
+   if loot_table_data then
       local loot_table = loot_table_data and LootTable(loot_table_data)
       if loot_table then
-         for i = 1, loot_table_quantity do
+         for i = 1, quantity do
             local these_loot_table_items = self:_create_product(loot_table:roll_loot(), output_options, location)
             if these_loot_table_items then
                if loot_table_items then

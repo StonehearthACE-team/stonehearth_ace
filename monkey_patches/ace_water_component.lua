@@ -329,7 +329,7 @@ end
 function AceWaterComponent:evaporate(amount)
    self._sv._last_evaporation_time = stonehearth.calendar:get_elapsed_time()
 
-   if stonehearth.weather:get_current_weather():is_rain() then
+   if stonehearth.weather:is_rain() then
       return 0
    end
 
@@ -660,7 +660,7 @@ end
 function AceWaterComponent:_grow_region(volume, add_location, top_layer, edge_region, channel_region)
    local channel_manager = stonehearth.hydrology:get_channel_manager()
    local world_bounds = radiant.terrain.get_terrain_component():get_bounds()
-   local is_rain = stonehearth.weather:get_current_weather():is_rain()
+   local is_rain = stonehearth.weather:is_rain()
    world_bounds.max.y = constants.terrain.MAX_Y_OVERRIDE
    local entity_location = self._location
    local top_layer = Region3(top_layer) -- consider removing this copy
@@ -746,7 +746,7 @@ function AceWaterComponent:_grow_region(volume, add_location, top_layer, edge_re
 end
 
 function AceWaterComponent:_subtract_wetting_volume(volume)
-   local is_rain = stonehearth.weather:get_current_weather():is_rain()
+   local is_rain = stonehearth.weather:is_rain()
    local wetting_volume = is_rain and constants.hydrology.RAIN_WETTING_VOLUME or constants.hydrology.WETTING_VOLUME
 
    volume = volume - wetting_volume

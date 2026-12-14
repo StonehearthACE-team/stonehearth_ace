@@ -291,7 +291,7 @@ function AceEquipmentComponent:reset_cached(key)
    for slot, item in pairs(self._sv.cached_equipment) do
       if item.key == key then
          local equipped = self._sv.equipped_items[slot]
-         if item.old then
+         if item.old and item.old:is_valid() then
             if not equipped or item.new == equipped then
                self:equip_item(item.old, true)
             else

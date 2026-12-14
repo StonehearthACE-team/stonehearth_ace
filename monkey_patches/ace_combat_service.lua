@@ -559,13 +559,11 @@ function AceCombatService:try_inflict_debuffs(target, debuff_list, attacker)
 	local debuff_resistance = attributes and attributes:get_attribute('debuff_resistance') or 0
    for _, debuff_data in ipairs(debuff_list) do
       for name, debuff in pairs(debuff_data) do
-         local infliction_chance = debuff.chance or 1
-         local n = 100 * infliction_chance
-         local i = rng:get_int(1,100)
+         local inflict = rng:get_real(0, debuff.chance or 1)
 			if debuff.resistable and debuff_resistance ~= 0 then
-				i = i + (debuff_resistance * 100)
+				inflict = inflict - debuff_resistance
 			end
-         if i <= n then
+         if inflict > 0 then
             target:add_component('stonehearth:buffs'):add_buff(debuff.uri, {
                source = attacker,
                source_player = attacker:get_player_id()
