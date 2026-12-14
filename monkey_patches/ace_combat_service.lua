@@ -559,15 +559,27 @@ function AceCombatService:try_inflict_debuffs(target, debuff_list, attacker)
 	local debuff_resistance = attributes and attributes:get_attribute('debuff_resistance') or 0
    for _, debuff_data in ipairs(debuff_list) do
       for name, debuff in pairs(debuff_data) do
-         local inflict = rng:get_real(0, debuff.chance or 1)
-			if debuff.resistable and debuff_resistance ~= 0 then
-				inflict = inflict - debuff_resistance
-			end
-         if inflict > 0 then
-            target:add_component('stonehearth:buffs'):add_buff(debuff.uri, {
-               source = attacker,
-               source_player = attacker:get_player_id()
-            })
+         -- >100% infliction chance directly cancels out debuff resistance
+         -- e.g., 120% inflict vs 40% resist -> 100% inflict vs 20% resist
+         -- but 110% inflict vs 5% resist -> 100% inflict vs -5% resist (impossible to resist)
+         -- <0% debuff resistance directly increases infliction chance but as a percentage of the initial chance
+         -- otherwise a 5% inflict vs -20% resist would have a 4x greater chance of infliction instead of 0.2x greater
+         -- but if infliction chance <= 0 then it simply can't happen at all no matter the resistance
+         -- and that way we don't have to worry about a negative inflict chance going up against a negative resist
+         local chance = debuff.chance or 1
+         if chance > 0 then
+            local max_chance = math.max(chance, 1)
+            local inflict = rng:get_real(0, 1)
+            local resist = (debuff.resistable and debuff_resistance or 0) - (max_chance - 1)
+            if resist < 0 then
+               resist = resist * chance
+            end
+            if inflict + resist <= math.min(chance, 1) then
+               target:add_component('stonehearth:buffs'):add_buff(debuff.uri, {
+                  source = attacker,
+                  source_player = attacker:get_player_id()
+               })
+            end
          end
       end
    end
