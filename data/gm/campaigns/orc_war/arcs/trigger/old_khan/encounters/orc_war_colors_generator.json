@@ -1,0 +1,18 @@
+{
+   "type": "encounter",
+   "encounter_type": "generator",
+   "in_edge": "orc_war_colors_generator",
+   "generator_info": {
+      "delay": "18h+16h",
+      "spawn_edge": {
+         "type": "trigger_many",
+         "out_edges": [
+            "wait_for_first_green_token",
+            "wait_for_first_blue_token",
+            "wait_for_first_red_token",
+            "wait_for_first_purple_token",
+            "wait_for_warchief_return"
+         ]
+      }
+   }
+}

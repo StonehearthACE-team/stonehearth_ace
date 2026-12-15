@@ -1,0 +1,15 @@
+{
+   "type": "encounter",
+   "encounter_type": "destroy_entity",
+   "in_edge": "clear_camps",
+   "destroy_entity_info": {
+      "target_entities": [
+         "create_green_tier_camp.entities", 
+         "create_blue_tier_camp.entities",
+         "create_red_tier_camp.entities",
+         "create_purple_tier_camp.entities",
+         "create_warchief_boss_camp.entities"
+      ],
+      "continue_always": true
+   }
+}

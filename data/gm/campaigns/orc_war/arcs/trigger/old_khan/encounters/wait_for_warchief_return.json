@@ -1,0 +1,27 @@
+{
+   "unique": true,
+   "out_edge": {
+      "type": "trigger_many",
+      "out_edges": [
+         "warchief_boss_dialog",
+         "set_active_chain",
+         "wait_for_town_wipe"
+      ]
+   },
+   "can_start": {
+      "all_tests": {
+         "stage": {
+            "type": "deny_if_not",
+            "item": "counter",
+            "key": "stage",
+            "value": 4
+         },
+         "started": {
+            "type": "deny_if",
+            "item": "counter",
+            "key": "active_chain",
+            "value": 1
+         }
+      }
+   }
+}

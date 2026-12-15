@@ -1,6 +1,8 @@
 {
    "data": {
       "thought_replacement_map": {
+         "stonehearth:thoughts:weather:rain_sunny_positive": "stonehearth:thoughts:traits:pluviophile",
+         "stonehearth:thoughts:weather:rain_sunny_negative": "stonehearth:thoughts:traits:pluviophile",
          "stonehearth:thoughts:weather:rain_chilly_positive": "stonehearth:thoughts:traits:pluviophile",
          "stonehearth:thoughts:weather:rain_chilly_negative": "stonehearth:thoughts:traits:pluviophile",
 			"stonehearth:thoughts:weather:hailstorm_positive": "stonehearth:thoughts:traits:pluviophile",
@@ -8,6 +10,12 @@
       }
    },
    "subject_overrides": [
+      {
+         "subject": "stonehearth:subjects:weather:rain_sunny",
+         "sentiment": 1,
+         "permanent": true,
+         "unvarying": true
+      },
       {
          "subject": "stonehearth_ace:subjects:weather:rain:chilly",
          "sentiment": 1,
