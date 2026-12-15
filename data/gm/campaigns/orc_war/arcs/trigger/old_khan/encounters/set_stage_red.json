@@ -1,0 +1,16 @@
+{
+   "type": "encounter",
+   "encounter_type": "set_counters",
+   "in_edge": "set_stage_red",
+   "out_edge": {
+      "type": "trigger_many",
+      "out_edges": [
+         "clear_active_chain"
+      ]
+   },
+   "set_counters_info": {
+      "counters": {
+         "stage": 2
+      }
+   }
+}

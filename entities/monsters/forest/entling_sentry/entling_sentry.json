@@ -2,7 +2,7 @@
    "type": "entity",
    "mixins": [
       "stonehearth:mixins:placed_object",
-      "stonehearth:mixins:siege_turret"
+      "stonehearth:mixins:destructable_siege_object"
    ],
    "components": {
       "render_info": {
@@ -69,8 +69,16 @@
       }
    },
    "entity_data": {
+      "stonehearth:ai_packs": {
+         "packs": [
+            "stonehearth:ai_pack:siege_turret"
+         ]
+      },
       "stonehearth:target_type": {
          "hit_effect": "stonehearth_ace:effects:hit_sparks:hit_effect:wood"
+      },
+      "stonehearth:killable": {
+         "killable_by_anyone": true
       },
       "stonehearth:catalog": {
          "display_name": "i18n(stonehearth_ace:entities.monsters.forest.entling_sentry.display_name)",

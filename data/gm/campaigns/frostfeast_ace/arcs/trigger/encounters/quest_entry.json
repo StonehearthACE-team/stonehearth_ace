@@ -37,6 +37,27 @@
             "value": true,
             "script": "stonehearth_ace:game_master:script:recipes_unlocked_can_start"
          }
+      },
+      "alternative": {
+         "no_quests_active": {
+            "type": "deny_if_greater_than",
+            "item": "number_active",
+            "start_node": "quest_entry",
+            "end_node": "quest_cleanup",
+            "value": 0
+         },
+         "is_return_test": {
+            "type": "deny_if_less_than",
+            "item": "counter",
+            "key": "is_return",
+            "value": 1
+         },
+         "quests_completed_test": {
+            "type": "deny_if_greater_than",
+            "item": "counter",
+            "key": "quests_completed",
+            "value": 9
+         }
       }
    },
    "wait_info": {

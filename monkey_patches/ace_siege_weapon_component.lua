@@ -83,7 +83,7 @@ function AceSiegeWeaponComponent:_on_kill_event(args)
                   rotation = self._sv._original_rotation or 0,
                   structure = parent,
                }
-            local ghost_entity = town:place_item_type(self._entity:get_uri(), nil, placement_info)
+            local ghost_entity = town:place_item_type(self._json.replacement_uri or self._entity:get_uri(), nil, placement_info)
          end
       end
    elseif town then
@@ -96,7 +96,7 @@ function AceSiegeWeaponComponent:_on_kill_event(args)
                rotation = self._sv._original_rotation or 0,
                structure = parent,
             }
-         local ghost_entity = town:place_item_type(self._entity:get_uri(), nil, placement_info)
+         local ghost_entity = town:place_item_type(self._json.replacement_uri or self._entity:get_uri(), nil, placement_info)
       end
    end
 end
