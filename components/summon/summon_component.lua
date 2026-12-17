@@ -41,17 +41,19 @@ function SummonComponent:_in_combat_changed(context)
 	--when out of combat, they should talk with random citizens
 	--but when they spawn or while switching targets, they are idle (a 1 frame of no combat)
 	--so the timer is just a buffer to skip those frames and avoid trying to talk on those
+	if self._conversation_timer then
+		self._conversation_timer:destroy()
+		self._conversation_timer = nil
+	end
 	if context.in_combat then
-		if self._conversation_timer then
-			self._conversation_timer:destroy()
-			self._conversation_timer = nil
-		end
 		radiant.entities.set_resource(self._entity, 'social_satisfaction', 99)
 	else
-		local delayed_function = function ()
-			radiant.entities.set_resource(self._entity, 'social_satisfaction', 0)
-		end
-		self._conversation_timer = stonehearth.calendar:set_timer("SummonComponent delay adding conversation_component", "1m+4m", delayed_function)
+		self._conversation_timer = stonehearth.calendar:set_timer(
+			"SummonComponent delay adding conversation_component", "1m+4m",
+			function ()
+				self._conversation_timer = nil
+				radiant.entities.set_resource(self._entity, 'social_satisfaction', 0)
+			end)
 	end
 end
 
