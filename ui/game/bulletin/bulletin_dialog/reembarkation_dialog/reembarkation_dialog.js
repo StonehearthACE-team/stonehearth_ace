@@ -175,6 +175,7 @@ App.StonehearthReembarkationBulletinDialog = App.StonehearthBaseBulletinDialog.e
                srcItems[key].items = {};
                var itemKey = Object.keys(uriEntry.items)[0]
                srcItems[key].items[itemKey] = radiant.shallow_copy(uriEntry.items[itemKey]);
+               srcItems[key].items[itemKey]['stonehearth:stacks'] = radiant.shallow_copy(uriEntry.items[itemKey]['stonehearth:stacks']);
                srcItems[key].items[itemKey]['stonehearth:stacks'].stacks = App.constants.reembarkation.gold_per_bag;
             }
          } else {

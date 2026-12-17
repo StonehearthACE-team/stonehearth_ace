@@ -508,12 +508,18 @@ function VineComponent:_grow_via_horizontal_walk(neighbors, location, step_num, 
          neighbors[tostring(step_location)] = neighbor
 
          if not neighbor.blocked then
-            local grow_location = self:_grow_via_horizontal_walk(neighbors, step_location, step_num + 1, new_dirs)
+            local grow_location, _, rejected = self:_grow_via_horizontal_walk(neighbors, step_location, step_num + 1, new_dirs)
 
             if grow_location then
                return grow_location, try_dir
             elseif step_num >= self._spread_function.min_steps then
-               return location, try_dir
+               local ground = self:_grow_via_horizontal_walk(neighbors, location, self._spread_function.max_steps, step_dirs)
+               if ground then
+                  return ground, try_dir
+               end
+               return nil, nil, true
+            elseif rejected then
+               return nil, nil, true
             end
          end
       end

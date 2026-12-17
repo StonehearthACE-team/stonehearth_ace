@@ -50,11 +50,13 @@ function AceCraftOrderList:restore()
    end
 
    -- make sure we don't have too many orders
-   for _, orders in ipairs({self._sv.orders, self._sv.secondary_orders, self._sv.auto_craft_orders}) do
-      while #orders > MAX_ORDERS do
-         table.remove(orders, #orders)
-      end
-   end
+   -- don't worry about this on restore; it's okay if a list is temporarily "too big"
+   -- as long as we're generally limiting players from adding past the limit
+   -- for _, orders in ipairs({self._sv.orders, self._sv.secondary_orders, self._sv.auto_craft_orders}) do
+   --    while #orders > MAX_ORDERS do
+   --       table.remove(orders, #orders)
+   --    end
+   -- end
    self:_on_order_list_changed()
 end
 
