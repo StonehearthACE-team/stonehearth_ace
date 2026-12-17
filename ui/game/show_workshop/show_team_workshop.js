@@ -3235,7 +3235,7 @@ App.StonehearthTeamCrafterView = App.View.extend({
       var self = this;
       if (!self.get('isVisible')) return;
       var orderCount = self.get('model.order_list.orders.length');
-      if (orderCount) {
+      if (orderCount != null) {
          var craftButton = self.$('#craftButtonLabel');
          var craftButtonImage = self.$('#craftButtonImage');
          if (!craftButtonImage) return;

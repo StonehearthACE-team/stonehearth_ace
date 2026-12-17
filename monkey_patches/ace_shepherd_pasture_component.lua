@@ -163,7 +163,13 @@ end
 
 AceShepherdPastureComponent._ace_old_set_pasture_type_command = ShepherdPastureComponent.set_pasture_type_command
 function AceShepherdPastureComponent:set_pasture_type_command(session, response, new_animal_type)
+   if not new_animal_type and self._sv.pasture_type == self._default_type then
+      return false
+   end
+   
+   self._changing_pasture_type_prev = self._sv.pasture_type
    local result = self:_ace_old_set_pasture_type_command(session, response, new_animal_type)
+   self._changing_pasture_type_prev = nil
 
    if result then
       self:_set_has_renewable()
@@ -779,6 +785,7 @@ end
 function AceShepherdPastureComponent:_release_existing_animals()
    local town = stonehearth.town:get_town(self._entity:get_player_id())
    local town_pastures = town:get_animal_pastures()
+   local pasture_type = self._changing_pasture_type_prev or self:get_pasture_type()
 
    for id, animal_data in pairs(self._sv.tracked_critters) do
       local animal = animal_data.entity
@@ -786,16 +793,18 @@ function AceShepherdPastureComponent:_release_existing_animals()
       -- ACE changes to allow animals being transferred to a new pasture:
       local transferred = false
       for _, pasture in pairs(town_pastures) do
-         local pasture_comp = pasture:get_component('stonehearth:shepherd_pasture')
-         if pasture_comp and pasture_comp:get_pasture_type() == self:get_pasture_type() and pasture_comp:get_num_animals() < pasture_comp:get_max_animals() then
-            local equipment_component = animal:get_component('stonehearth:equipment')
-            local pasture_tag = equipment_component and equipment_component:has_item_type('stonehearth:pasture_equipment:tag')
-            local shepherded_animal_component = pasture_tag and pasture_tag:get_component('stonehearth:shepherded_animal')
-            if shepherded_animal_component then
-               shepherded_animal_component:free_animal(true)
-               pasture_comp:convert_to_pasture_animal(animal)
-               transferred = true
-               break
+         if pasture ~= self._entity then
+            local pasture_comp = pasture:get_component('stonehearth:shepherd_pasture')
+            if pasture_comp and pasture_comp:get_pasture_type() == pasture_type and pasture_comp:get_num_animals() < pasture_comp:get_max_animals() then
+               local equipment_component = animal:get_component('stonehearth:equipment')
+               local pasture_tag = equipment_component and equipment_component:has_item_type('stonehearth:pasture_equipment:tag')
+               local shepherded_animal_component = pasture_tag and pasture_tag:get_component('stonehearth:shepherded_animal')
+               if shepherded_animal_component then
+                  shepherded_animal_component:free_animal(true)
+                  pasture_comp:convert_to_pasture_animal(animal)
+                  transferred = true
+                  break
+               end
             end
          end
       end

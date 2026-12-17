@@ -857,8 +857,9 @@ App.StonehearthPromotionTree = App.View.extend({
 
    // Given a perk div and target level, change the classes within to reflect the current level
    _unlockPerksToLevel : function(target_div, target_level) {
-      $(target_div).find('.levelLabel').addClass('lvLabelLocked');
-      $(target_div).find('img').addClass('perkImgLocked');
+      $(target_div).find('.levelLabel').removeClass('lvLabelUnlocked').addClass('lvLabelLocked');
+      $(target_div).find('img').removeClass('perkImgUnlocked').addClass('perkImgLocked');
+      $(target_div).find('[divLevel]').attr('locked', 'true');
       for (var i = 0; i <= target_level; i++) {
          $(target_div).find("[imgLevel='" + i + "']").removeClass('perkImgLocked').addClass('perkImgUnlocked');
          $(target_div).find("[lbLevel='" + i + "']").removeClass('lvLabelLocked').addClass('lvLabelUnlocked');

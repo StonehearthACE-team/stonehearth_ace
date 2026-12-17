@@ -211,11 +211,12 @@ function CrafterInfoController:_format_recipe(name, recipe)
       -- first verify that the recipe has catalog data and is not for a raw resource/wealth
       -- (category "resources/wealth"; if it's not raw, it should be "refined" or something else)
       if product_catalog and
-            (product_catalog.category ~= 'resources' and product_catalog.category ~= 'wealth' or recipe.ace_smart_crafter_skip_category_filter) then
+            (product_catalog.category ~= 'resources' and product_catalog.category ~= 'wealth' or
+            recipe.ace_smart_crafter_skip_category_filter or recipe.ace_smart_crafter_uri_only) then
 
          all_products[product] = count
 
-         if product_catalog.material_tags then
+         if product_catalog.material_tags and not recipe.ace_smart_crafter_uri_only then
             local mat_tags = product_catalog.material_tags
             if type(mat_tags) == 'string' then
                mat_tags = radiant.util.split_string(mat_tags, ' ')

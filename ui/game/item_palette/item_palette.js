@@ -24,6 +24,12 @@ $.widget( "stonehearth.stonehearthItemPalette", {
    _create: function() {
       var self = this;
 
+      self._updateAllItemsSearchFilter = $.throttle(500, function() {
+        if (!self.isDestroyed) {
+            self._applyItemsSearchFilter();
+        }
+      });
+
       self.element.addClass('itemPaletteWidget');
 
       self._selectedElement = null;
@@ -397,7 +403,7 @@ $.widget( "stonehearth.stonehearthItemPalette", {
    },
 
    // ACE: added functionality for search filter and wanted items
-   _updateAllItemsSearchFilter: $.throttle(500, function() {
+   _applyItemsSearchFilter: function() {
       var self = this;
       var search = self.searchInput && self.searchInput.val().toLowerCase();
       if (search && search.length > 0) {
@@ -428,7 +434,7 @@ $.widget( "stonehearth.stonehearthItemPalette", {
             self.searchBox.removeClass('noUnhiddenCategories');
          }
       }
-   }),
+   },
 
    _updateItemSearchFilter: function(search, itemEl, category, tags) {
       var matches = category.includes(search);
