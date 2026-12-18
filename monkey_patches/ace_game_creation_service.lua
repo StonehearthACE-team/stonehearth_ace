@@ -437,14 +437,20 @@ function AceGameCreationService:_apply_reembark_settings_to_citizen(session, kin
       if #citizen_spec.traits > 0 then
          -- array style (just uris)
          for _, trait_uri in ipairs(citizen_spec.traits) do
-            traits:add_trait(trait_uri)
+            local json = radiant.resources.load_json(uri, true, false)
+            if json then
+               traits:add_trait(trait_uri)
+            end
          end
       else
          -- map style (uri -> args)
          for trait_uri, args in pairs(citizen_spec.traits) do
-            local args_copy = radiant.shallow_copy(args)
-            args_copy.pet_id_map = pet_id_map
-            traits:add_trait(trait_uri, args_copy)
+            local json = radiant.resources.load_json(uri, true, false)
+            if json then
+               local args_copy = radiant.shallow_copy(args)
+               args_copy.pet_id_map = pet_id_map
+               traits:add_trait(trait_uri, args_copy)
+            end
          end
       end
    end

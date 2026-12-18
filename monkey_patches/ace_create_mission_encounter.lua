@@ -23,16 +23,11 @@ function AceCreateMission:start(ctx, info)
    else
       self:_create_searcher()
    end
-   self._sv.alert_bulletin = nil
 end
 
 AceCreateMission._ace_old_stop = CreateMission.stop
 function AceCreateMission:stop()
-   if self._sv.alert_bulletin then
-      self._sv.alert_bulletin:destroy()
-      self._sv.alert_bulletin = nil
-   end
-
+   self:_destroy_alert_bulletin()
    self:_ace_old_stop()
 end
 
@@ -54,13 +49,14 @@ function AceCreateMission:_determine_spawner_location(spawners)
 end
 
 function AceCreateMission:_start_mission(op, location)
+   self:_destroy_alert_bulletin()
    local info = self._sv.info
    if op == 'abort' then
       local on_searcher_failure = info.on_searcher_failure
 
       -- ACE: create a notification if searcher fails
       if on_searcher_failure and on_searcher_failure.notification then        
-         stonehearth.bulletin_board:post_bulletin(self._sv.ctx.player_id)
+         local alert = stonehearth.bulletin_board:post_bulletin(self._sv.ctx.player_id)
             :set_ui_view('StonehearthGenericBulletinDialog')
             :set_callback_instance(self)
             :set_data({
@@ -68,6 +64,7 @@ function AceCreateMission:_start_mission(op, location)
                message = on_searcher_failure.notification.message,
                ok_callback = '_on_bulletin_ok',
             })
+         self._sv.search_alert_id = alert:get_id()
       end
 
       -- Retry after some delay if specified in json
@@ -106,9 +103,13 @@ function AceCreateMission:_start_mission(op, location)
 end
 
 function AceCreateMission:_on_bulletin_ok()
-   if self._sv.alert_bulletin then
-      self._sv.alert_bulletin:destroy()
-      self._sv.alert_bulletin = nil
+   self:_destroy_alert_bulletin()
+end
+
+function AceCreateMission:_destroy_alert_bulletin()
+   if self._sv.search_alert_id then
+      stonehearth.bulletin_board:remove_bulletin(self._sv.search_alert_id)
+      self._sv.search_alert_id = nil
    end
 end
 
