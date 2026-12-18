@@ -399,7 +399,7 @@ function AceCraftOrderList:request_order_of(player_id, recipe_info, produces, am
       condition.amount = num
       condition.requested_amount = amount
    else -- condition.type == 'maintain'
-      condition.at_least = num
+      condition.at_least = amount
    end
 
    return recipe_info.order_list:add_order(player_id, recipe_info.recipe, condition, building, associated_orders)

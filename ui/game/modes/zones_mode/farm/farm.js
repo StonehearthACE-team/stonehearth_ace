@@ -86,8 +86,14 @@ App.StonehearthFarmView = App.StonehearthBaseZonesModeView.extend({
       var localizations;
       // get the property localization keys (allows other seasons/properties to be mixed in)
       $.getJSON('/stonehearth_ace/ui/data/farm_properties.json', function(data) {
+         if (self.isDestroying || self.isDestroyed) {
+            return;
+         }
          localizations = data || {};
          self.set('propertyLocalizations', localizations);
+         if (self.get('model.stonehearth:farmer_field.current_crop_details.uri')) {
+            self._selectedCropUpdated();
+         }
       });
 
       radiant.call('stonehearth:get_service', 'seasons')

@@ -142,7 +142,20 @@ end
 function VineComponent:post_activate()
    if self._sv.render_options.seasonal_model_switcher then
       self._transition_listener = radiant.events.listen(stonehearth.seasons, 'stonehearth:seasons:transition', self, self._update_season)
-      self:_update_season(stonehearth.seasons:get_current_transition())
+      local transition = stonehearth.seasons:get_current_transition()
+      self:_update_season(transition)
+      local options = self._sv.render_options
+      for _, face in pairs(options.faces) do
+         if face.model then
+            return
+         end
+      end
+      local map = options.seasonal_model_switcher
+      local seasons = map[stonehearth.world_generation:get_biome_alias()] or map['*']
+      local variant = seasons and seasons[transition.from]
+      if variant then
+         self:_update_models(variant)
+      end
    else
       self:_update_models('default')
    end

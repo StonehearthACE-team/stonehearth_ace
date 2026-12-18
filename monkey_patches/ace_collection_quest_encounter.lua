@@ -109,6 +109,8 @@ AceCollectionQuest._ace_old__on_collection_cancelled = CollectionQuest._on_colle
 function AceCollectionQuest:_on_collection_cancelled()
    self:_ace_old__on_collection_cancelled()
    self:_destroy_quest_storage()
+   self:_stop_collection_timer()
+   self:_stop_tracking_items()
 end
 
 function AceCollectionQuest:_on_collection_paid()

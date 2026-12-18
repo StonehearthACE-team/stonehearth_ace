@@ -936,6 +936,9 @@ App.StonehearthPromotionTree = App.View.extend({
 
    dateString: function() {
       var dateObject = App.gameView.getDateTime();
+      if (!dateObject) {
+        return '';
+      }
       var od = this.ordinalSuffixOf(dateObject.day)
       var dateLocalized = i18n.t('stonehearth:ui.game.calendar.date_format_long_ordinal',
          {ord_day: od, date: dateObject});
