@@ -9520,7 +9520,7 @@
             "brewer_tumbler_recipe": {
                "recipe_name": "Brewer's Tumbler",
                "description": "Required to promote a hearthling into a Brewer.",
-               "flavor": "You can survive out of food, but only out of drinks you can live -'On the Art of Brewing' by Franz Baden"
+               "flavor": "You can survive off food, but only off drinks you may live -'On the Art of Brewing' by Franz Baden"
             },
             "cleric_tome_recipe": {
                "description": "Required to promote a hearthling into a Cleric."
@@ -13716,9 +13716,14 @@
             "sausage_recipe": {
                "recipe_name": "Raw Sausage (x2)"
             },
+            "fish_oil_recipe": {
+               "recipe_name": "Fish Oil (x3)",
+               "description": "Boil, render and skim fish meat in order to produce oil that can be used as an ingredient, grease or condiment base.",
+               "flavor": "Fish oil doesn't replace cooking oil in all recipes, only in some"
+            },
             "cooking_oil_recipe": {
                "recipe_name": "Cooking Oil (x2)",
-               "description": "Extract the oil from any oleaginous grains, herbs and algae to be used as an ingredient or condiment base.",
+               "description": "Extract the oil from any oleaginous grains, herbs and algae to be used as an ingredient, grease or condiment base.",
                "flavor": "Pumpkin seeds, Sunflowers, Corn, Paddy and any algae are examples of oil sources"
             },
             "cooked_rice_recipe": {
@@ -25254,6 +25259,10 @@
          "antpasto": {
             "display_name": "Platter of Ant-pasto",
             "description": "Who knew bug meat could be this good?! Oh, you were not aware..."
+         },
+         "fish_oil": {
+            "display_name": "Jug of Fish Oil",
+            "description": "Smells funny. Usable as a cooking oil in some recipes, as cooking grease or condiment base."
          }
       },
       "terrain": {

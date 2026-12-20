@@ -532,7 +532,7 @@ function AceCraftOrder:_has_valid_workshop(crafter, workshop_uri)
 
    if workshop_data and workshop_data.count > 0 then
       local consumer_data = radiant.entities.get_component_data(workshop_uri, 'stonehearth_ace:consumer')
-      if consumer_data then
+      if consumer_data and self._recipe.consume_fuel ~= false then
          for _, workshop in pairs(workshop_data.items) do
             local consumer_comp = workshop:get_component('stonehearth_ace:consumer')
             if consumer_comp and consumer_comp:reserve_fuel(crafter) then

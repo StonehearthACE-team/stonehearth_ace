@@ -1,0 +1,28 @@
+{
+   "type": "recipe",
+   "effort": 20,
+   "work_units": 1,
+   "recipe_name": "i18n(stonehearth_ace:jobs.cook.recipes.fish_oil_recipe.recipe_name)",
+   "description": "i18n(stonehearth_ace:jobs.cook.recipes.fish_oil_recipe.description)",
+   "flavor": "i18n(stonehearth_ace:jobs.cook.recipes.fish_oil_recipe.flavor)",
+   "portrait": "/stonehearth_ace/entities/food/fish_oil/fish_oil.png",
+   "workshop": "stonehearth:cook:workbench",
+   "level_requirement": 1,
+   "ingredients": [
+      {
+         "material": "raw fish_meat",
+         "count": 2
+      }
+   ],
+   "produces": [
+      {
+         "item": "stonehearth_ace:food:fish_oil"
+      },
+      {
+         "item": "stonehearth_ace:food:fish_oil"
+      },
+      {
+         "item": "stonehearth_ace:food:fish_oil"
+      }
+   ]
+}
