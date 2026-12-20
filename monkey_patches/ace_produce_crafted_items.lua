@@ -11,7 +11,7 @@ function AceProduceCraftedItems:run(ai, entity, args)
    if order_progress == stonehearth.constants.crafting_status.CRAFTING then
       -- if fuel was involved, consume it
       local consumer_comp = args.workshop:get_component('stonehearth_ace:consumer')
-      if consumer_comp then
+      if consumer_comp and args.order:get_recipe() and args.order:get_recipe().consume_fuel ~= false then
          consumer_comp:consume_fuel(entity)
       end
 

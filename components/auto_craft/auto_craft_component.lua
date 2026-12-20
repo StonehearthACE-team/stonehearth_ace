@@ -542,7 +542,7 @@ function AutoCraftComponent:_finish_crafting(progress)
    local workshop_comp = self._entity:get_component('stonehearth:workshop')
    if curr_order then
       local consumer_comp = self._entity:get_component('stonehearth_ace:consumer')
-      if consumer_comp then
+      if consumer_comp and curr_order:get_recipe() and curr_order:get_recipe().consume_fuel ~= false then
          consumer_comp:consume_fuel(self._entity)
       end
 

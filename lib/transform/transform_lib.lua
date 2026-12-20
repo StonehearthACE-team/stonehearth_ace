@@ -78,14 +78,14 @@ function transform_lib.transform(entity, transform_source, into_uri, options)
       else
          --Create the transformed entity and put it on the ground
          transformed_form = radiant.entities.create_entity(into_uri, { owner = options.transformer_entity or entity})
-         -- set the facing so that is_standable properly considers a rotated collision region
-         radiant.entities.turn_to(transformed_form, facing)
 
          -- Only copy quality if the transformation doesn't specifically get the quality from the ingredient
          if options.apply_ingredient_quality ~= true then
             item_quality_lib.copy_quality(root_form or entity, transformed_form)
          end
       end
+      -- set the facing so that is_standable properly considers a rotated collision region
+      radiant.entities.turn_to(transformed_form, facing)
 
       -- Have to remove entity because it can collide with transformed form
       -- If its parent is a structure, we want to remove it from that structure and place the new one on that structure
