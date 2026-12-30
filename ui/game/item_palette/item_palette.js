@@ -608,13 +608,19 @@ $.widget( "stonehearth.stonehearthItemPalette", {
    _getTooltipOptions: function(item, cost) {
       var itemSelf = {}
 
-      // Only display the stack count for gold in a gold chest.
+      // Only display the stacks for items that have the 'ui_display_stacks' component flag
       var stackCount = 0;
-      if (item.items) {
-         radiant.each(item.items, function(id, individualItem) {
-            var stacksComponent = individualItem && individualItem['stonehearth:stacks'];
-            if (stacksComponent && stacksComponent.stacks) {
-              stackCount += stacksComponent.stacks;
+      var qualityEntry = item.item_qualities &&
+         item.item_qualities[item.item_quality];
+
+      if (qualityEntry && qualityEntry.items && item.items) {
+         radiant.each(qualityEntry.items, function (id) {
+            var individualItem = item.items[id];
+            var stacksComponent = individualItem &&
+               individualItem['stonehearth:stacks'];
+
+            if (stacksComponent && stacksComponent.ui_display_stacks) {
+               stackCount += stacksComponent.stacks || 0;
             }
          });
       }

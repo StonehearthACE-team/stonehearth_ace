@@ -17,7 +17,12 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
                   "item_qualities": {},
                   // ACE: also track uri and canonical uri entity data
                   "uri" : {},
-                  "canonical_uri" : {}
+                  "canonical_uri" : {},
+                  "items" : {
+                     "*" : {
+                        "stonehearth:stacks": {}
+                     }
+                  }
                },
                "stonehearth:loot:gold" : {
                   "items" : {
@@ -40,7 +45,12 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
                   "item_qualities": {},
                   // ACE: also track uri and canonical uri entity data
                   "uri" : {},
-                  "canonical_uri" : {}
+                  "canonical_uri" : {},
+                  "items" : {
+                     "*" : {
+                        "stonehearth:stacks": {}
+                     }
+                  }
                },
                "stonehearth:loot:gold" : {
                   "items" : {
@@ -59,7 +69,12 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
                   "item_qualities": {},
                   // ACE: also track uri and canonical uri entity data
                   "uri" : {},
-                  "canonical_uri" : {}
+                  "canonical_uri" : {},
+                  "items" : {
+                     "*" : {
+                        "stonehearth:stacks": {}
+                     }
+                  }
                },
                "stonehearth:loot:gold" : {
                   "items" : {
@@ -76,7 +91,12 @@ App.StonehearthStockpileView = App.StonehearthBaseZonesModeView.extend({
                   "item_qualities": {},
                   // ACE: also track uri and canonical uri entity data
                   "uri" : {},
-                  "canonical_uri" : {}
+                  "canonical_uri" : {},
+                  "items" : {
+                     "*" : {
+                        "stonehearth:stacks": {}
+                     }
+                  }
                },
                "stonehearth:loot:gold" : {
                   "items" : {

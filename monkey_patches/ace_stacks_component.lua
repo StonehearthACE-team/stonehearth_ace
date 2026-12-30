@@ -7,6 +7,11 @@ function AceStacksComponent:create()
    if json.default_stacks then
       self._sv.stacks = math.min(json.default_stacks, self._max_stacks)
    end
+
+   if json.ui_display_stacks then
+      self._sv.ui_display_stacks = true
+   end
+   
    self:_ace_old_create()
 end
 

@@ -47,7 +47,7 @@ App.workshopManager = {
          });
    },
 
-   // ACE: also track gold stacks for gold coin crafting
+   // ACE: also track the stacks component of items so we know if their stacks must be displayed
    pauseOrResumeTrackingItems: $.debounce(1, function () {
       var self = this;
       if (!self.usableItemTracker) return;  // We'll be called later.
@@ -55,7 +55,7 @@ App.workshopManager = {
       if (anyWorkshopVisible && !self.usableItemTrackerTrace) {
          var itemTraces = {
             "tracking_data": {
-               "stonehearth:loot:gold": {
+               "*": {
                   "items": {
                      "*": {
                         "stonehearth:stacks": {}
@@ -2109,7 +2109,7 @@ App.StonehearthTeamCrafterView = App.View.extend({
       }
    },
 
-   // ACE: handle gold stacks
+   // ACE: handle stack items that can be displayed as stacks
    _updateUsableResources: function () {
       var self = this;
       var usableUris = {};
@@ -2120,15 +2120,18 @@ App.StonehearthTeamCrafterView = App.View.extend({
       for (var uri in trackerData) {
          var v = trackerData[uri];
          var num = v.count;
+         var displayStacks = false;
+         var stackCount = 0;
 
-         if (uri == 'stonehearth:loot:gold') {
-            num = 0;
-            radiant.each(v.items, function (_, item) {
-               var stacksComp = item['stonehearth:stacks'];
-               if (stacksComp) {
-                  num += stacksComp.stacks;
-               }
-            });
+         radiant.each(v.items, function (_, item) {
+            var stacksComp = item['stonehearth:stacks'];
+            if (stacksComp && stacksComp.ui_display_stacks) {
+               displayStacks = true;
+               stackCount += stacksComp.stacks;
+            }
+         });
+         if (displayStacks) {
+            num = stackCount;
          }
 
          // Update usableUris.
