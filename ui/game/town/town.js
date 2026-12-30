@@ -206,7 +206,7 @@ App.StonehearthTownView = App.View.extend({
 
             var itemTraces = {
                "tracking_data": {
-                  "stonehearth:loot:gold": {
+                  "*": {
                      "items": {
                         "*": {
                            "stonehearth:stacks": {}
@@ -256,7 +256,7 @@ App.StonehearthTownView = App.View.extend({
       var totalNumItems = 0;
       // merge iconic and root entities
       radiant.each(self._inventoryTrackingData, function (uri, uri_entry) {
-         radiant.each(uri_entry.item_qualities, function (item_quality_key, item) {
+         radiant.each(uri_entry.item_qualities, function (item_quality_key, quality_entry) {
             var rootUri = uri;
             var isIconic = false;
             if (uri_entry.canonical_uri && uri_entry.canonical_uri != uri_entry.uri) {
@@ -264,13 +264,20 @@ App.StonehearthTownView = App.View.extend({
                rootUri = uri_entry.canonical_uri;
             }
             var key = rootUri + App.constants.item_quality.KEY_SEPARATOR + item_quality_key;
-            var displayedCount = item.count;
-            if (uri == 'stonehearth:loot:gold') {
-               // Hack to sum up gold stacks.
-               displayedCount = 0;
-               radiant.each(uri_entry.items, function (_, item) {
-                  displayedCount += item['stonehearth:stacks'].stacks;
-               });
+            var displayedCount = 0;
+            var displayStacks = false;
+
+            radiant.each(quality_entry.items, function (entityId) {
+               var entity = uri_entry.items[entityId];
+
+               if (entity && entity['stonehearth:stacks'] &&
+                  entity['stonehearth:stacks'].ui_display_stacks) {
+                  displayStacks = true;
+                  displayedCount += entity['stonehearth:stacks'].stacks;
+               }
+            });
+            if (!displayStacks) {
+               displayedCount = quality_entry.count;
             }
             if (!inventoryItems[key]) {
                inventoryItems[key] = radiant.shallow_copy(uri_entry);
@@ -283,11 +290,11 @@ App.StonehearthTownView = App.View.extend({
             // don't show undeployed tip for equipment
             var catalogData = App.catalog.getCatalogData(rootUri) || {};
             if (isIconic && !catalogData.equipment_roles) {
-               var numUndeployed = item.count;
+               var numUndeployed = quality_entry.count;
                // Add an additional tip to the item for the number of undeployed items in the world.
                inventoryItems[key].additionalTip = i18n.t('stonehearth:ui.game.entities.tooltip_num_undeployed', { num_undeployed: numUndeployed });
             }
-            totalNumItems += item.count;
+            totalNumItems += quality_entry.count;
          });
       });
 
